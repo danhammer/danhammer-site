@@ -66,6 +66,11 @@
     .banner .portrait.colored .patch { stroke: #fff; }
     .banner .portrait.colored .letters, .banner .portrait .fill { stroke: #e03c31; }
     .banner .portrait.colored .fill { opacity: 1; }
+    /* Comet tail: dots stream off the back of the bust and thin out to the right. It draws outside the
+       SVG's box, so it never changes the layout; the scroll area clips it sideways. */
+    .banner .portrait svg { overflow: visible; }
+    .banner .portrait .tail path { transition: none; }
+    .scroll { overflow-x: hidden; }
 
     /* Transcript */
     .entry { margin: 0 0 1.25em; }
@@ -257,7 +262,87 @@
         portrait.firstElementChild.setAttribute('aria-hidden', 'true');
         portrait.firstElementChild.setAttribute('preserveAspectRatio', 'xMinYMin meet');
         portrait.addEventListener('click', function () { portrait.classList.toggle('colored'); });
+        cometTail(portrait.firstElementChild);
       });
+
+      // The bust as the head of a comet, trailing a tail of dots to the right that is densest at the bust and
+      // thins, spreads and fades with distance. The dots flow along it (see FLOW).
+      function cometTail(svg) {
+        var NS = 'http://www.w3.org/2000/svg';
+        // Every dot of the portrait, read from its paths (absolute M, relative m, all "h0" dots)
+        var dots = [];
+        svg.querySelectorAll('path').forEach(function (p) {
+          var x = 0, y = 0, re = /([Mm])\s*(-?[\d.]+)[ ,]?(-?[\d.]+)/g, m;
+          while ((m = re.exec(p.getAttribute('d')))) {
+            if (m[1] === 'M') { x = +m[2]; y = +m[3]; } else { x += +m[2]; y += +m[3]; }
+            dots.push([x, y]);
+          }
+        });
+        // The back edge: the rightmost dot of each row
+        var edge = {};
+        dots.forEach(function (d) { var r = Math.round(d[1]); if (!edge[r] || d[0] > edge[r][0]) edge[r] = d; });
+        var sources = Object.keys(edge).map(function (k) { return edge[k]; });
+        if (!sources.length) return;
+
+        var rand = (function (s) { return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; })(7);
+        function gauss() { return Math.sqrt(-2 * Math.log(rand() || 1e-9)) * Math.cos(2 * Math.PI * rand()); }
+
+        // FLOW: -1 streams dots in from the tail to condense into the bust; 1 sheds them off it instead.
+        // The tail runs to the right edge of the window (never less than half its width), so its length LEN, in
+        // the portrait's own units, is set from the window and reset on resize. Dot count and travel time grow with it.
+        var FLOW = 1, MAX = 10000, N, LEN, PERIOD;
+        var vbw = svg.viewBox.baseVal.width;
+        function size() {
+          var r = svg.getBoundingClientRect(), scale = r.width / vbw || 1;
+          var px = Math.max(window.innerWidth - r.right, window.innerWidth / 2);
+          LEN = px / scale + 4;
+          N = Math.min(MAX, Math.round(LEN * 9.5));
+          PERIOD = 22000 * LEN / 420;
+        }
+        size();
+        window.addEventListener('resize', size);
+        var parts = [];
+        for (var i = 0; i < MAX; i++) {
+          var s = sources[Math.floor(rand() * sources.length)];
+          parts.push({
+            x: s[0] - rand() * 2.5, y: s[1],
+            phase: rand(), speed: 0.75 + rand() * 0.5,
+            spread: gauss(), lift: 18 + rand() * 18
+          });
+        }
+        // Dots are drawn in bands by distance; each band is one path, shrinking and fading down the tail
+        var BANDS = [[0.72, 1], [0.68, 0.95], [0.64, 0.9], [0.6, 0.82], [0.54, 0.7], [0.48, 0.5], [0.4, 0.24]];
+        var g = document.createElementNS(NS, 'g');
+        g.setAttribute('class', 'tail');
+        g.setAttribute('stroke', '#d77757');
+        g.setAttribute('stroke-linecap', 'round');
+        var paths = BANDS.map(function (b) {
+          var p = document.createElementNS(NS, 'path');
+          p.setAttribute('stroke-width', b[0]);
+          p.setAttribute('opacity', b[1]);
+          g.appendChild(p);
+          return p;
+        });
+        svg.insertBefore(g, svg.firstChild);  // behind the bust
+
+        function draw(now) {
+          var d = BANDS.map(function () { return ''; });
+          for (var i = 0; i < N; i++) {
+            var p = parts[i];
+            var t = (p.phase + now * p.speed / PERIOD) % 1;
+            if (FLOW < 0) t = 1 - t;
+            var u = Math.pow(t, 1.35);        // a little slower near the bust, so it stays densest there
+            var x = p.x + u * LEN;
+            var y = p.y - u * p.lift + p.spread * Math.pow(u, 0.8) * 20 + Math.sin(u * 6 + p.phase * 6) * u * 3;
+            var band = Math.min(BANDS.length - 1, Math.floor(u * BANDS.length));
+            d[band] += 'M' + x.toFixed(2) + ' ' + y.toFixed(2) + 'h0';
+          }
+          paths.forEach(function (p, i) { p.setAttribute('d', d[i]); });
+        }
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { draw(0); return; }
+        (function frame(now) { draw(now); requestAnimationFrame(frame); })(performance.now());
+      }
     })();
 
     (function () {
