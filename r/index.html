@@ -292,10 +292,14 @@
         // the portrait's own units, is set from the window and reset on resize. Dot count and travel time grow with it.
         var FLOW = 1, MAX = 10000, N, LEN, PERIOD;
         var vbw = svg.viewBox.baseVal.width;
+        // TOP is the bottom of the name above, in the same units: no dot is drawn above it.
+        var name = document.getElementById('banner'), TOP = -Infinity;
         function size() {
-          var r = svg.getBoundingClientRect(), scale = r.width / vbw || 1;
-          var px = Math.max(window.innerWidth - r.right, window.innerWidth / 2);
+          var m = svg.getScreenCTM(), scale = (m && m.a) || 1;
+          var right = (m ? m.e : 0) + (svg.viewBox.baseVal.x + vbw) * scale;  // right edge of the drawing, in px
+          var px = Math.max(window.innerWidth - right, window.innerWidth / 2);
           LEN = px / scale + 4;
+          if (m) TOP = (name.getBoundingClientRect().bottom - m.f) / m.d;
           N = Math.min(MAX, Math.round(LEN * 9.5));
           PERIOD = 22000 * LEN / 420;
         }
@@ -325,22 +329,78 @@
         });
         svg.insertBefore(g, svg.firstChild);  // behind the bust
 
+        // Clicking the tail scatters it: dots near the spot burst outward and fade, then stay gone for the rest of
+        // their trip down the tail, so the hole drifts downstream and closes as the flow brings new dots in behind.
+        var SCATTER = { radius: 20, push: 30, ease: 220, fade: 650 };  // units, units, ms, ms
+        var bursts = [];  // each: { t0, path }
+        var bx = new Float32Array(MAX), by = new Float32Array(MAX);  // last frame's resting positions (NaN if hidden)
+
         function draw(now) {
           var d = BANDS.map(function () { return ''; });
+          bursts.forEach(function (b) { b.d = ''; });
           for (var i = 0; i < N; i++) {
             var p = parts[i];
-            var t = (p.phase + now * p.speed / PERIOD) % 1;
+            var lap = p.phase + now * p.speed / PERIOD, t = lap % 1;
             if (FLOW < 0) t = 1 - t;
             var u = Math.pow(t, 1.35);        // a little slower near the bust, so it stays densest there
             var x = p.x + u * LEN;
             var y = p.y - u * p.lift + p.spread * Math.pow(u, 0.8) * 20 + Math.sin(u * 6 + p.phase * 6) * u * 3;
+            bx[i] = by[i] = NaN;
+            if (p.burst && Math.floor(lap) !== p.lap) p.burst = null;  // back at the start of the tail: whole again
+            if (p.burst) {
+              var age = now - p.burst.t0;
+              if (age >= SCATTER.fade) continue;
+              var k = 1 - Math.exp(-age / SCATTER.ease);
+              x += p.kx * k; y += p.ky * k;
+              if (y >= TOP) p.burst.d += 'M' + x.toFixed(2) + ' ' + y.toFixed(2) + 'h0';
+              continue;
+            }
+            if (y < TOP) continue;
+            bx[i] = x; by[i] = y;
             var band = Math.min(BANDS.length - 1, Math.floor(u * BANDS.length));
             d[band] += 'M' + x.toFixed(2) + ' ' + y.toFixed(2) + 'h0';
           }
           paths.forEach(function (p, i) { p.setAttribute('d', d[i]); });
+          bursts = bursts.filter(function (b) {
+            var age = now - b.t0;
+            if (age >= SCATTER.fade) { b.path.remove(); return false; }
+            b.path.setAttribute('d', b.d);
+            b.path.setAttribute('opacity', 1 - age / SCATTER.fade);
+            return true;
+          });
         }
 
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { draw(0); return; }
+
+        // A click counts if it lands beyond the portrait (which keeps its own click) and near a dot of the tail.
+        var edgeX = svg.viewBox.baseVal.x + vbw;
+        document.addEventListener('click', function (ev) {
+          var m = svg.getScreenCTM();
+          if (!m || String(window.getSelection())) return;
+          var cx = (ev.clientX - m.e) / m.a, cy = (ev.clientY - m.f) / m.d;
+          if (cx <= edgeX) return;
+          var now = performance.now(), R2 = SCATTER.radius * SCATTER.radius, hit = [], near = false;
+          for (var i = 0; i < N; i++) {
+            var dx = bx[i] - cx, dy = by[i] - cy, d2 = dx * dx + dy * dy;
+            if (!(d2 < R2)) continue;
+            if (d2 < 36) near = true;
+            hit.push(i);
+          }
+          if (!near) return;
+          var path = document.createElementNS(NS, 'path');
+          path.setAttribute('stroke-width', 0.6);
+          g.appendChild(path);
+          var burst = { t0: now, path: path, d: '' };
+          bursts.push(burst);
+          hit.forEach(function (i) {
+            var p = parts[i], dx = bx[i] - cx, dy = by[i] - cy, dist = Math.sqrt(dx * dx + dy * dy) || 1;
+            var a = Math.atan2(dy, dx) + (rand() - 0.5) * 0.8;  // outward, a little ragged
+            var f = SCATTER.push * (1.15 - dist / SCATTER.radius) * (0.6 + rand() * 0.8);
+            p.burst = burst; p.lap = Math.floor(p.phase + now * p.speed / PERIOD);
+            p.kx = Math.cos(a) * f; p.ky = Math.sin(a) * f;
+          });
+        });
+
         (function frame(now) { draw(now); requestAnimationFrame(frame); })(performance.now());
       }
     })();
