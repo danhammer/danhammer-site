@@ -2,3 +2,14 @@
 _site/
 # Dropbox sync conflicts
 *conflicted copy*
+
+# Presentations (r/presentations/*): edited from the planetary-infrastructure repo through a symlink.
+# Local-only files that must never be published:
+r/presentations/**/dev-server.mjs
+r/presentations/**/README.md
+# older scrolling version; still contains the unconfirmed board/hosts section
+r/presentations/planetary-intelligence/site.html
+r/presentations/planetary-intelligence/css/site.css
+r/presentations/planetary-intelligence/js/site.js
+# host-institution logos, only used by the parked consortium slide
+r/presentations/planetary-intelligence/assets/img/logos/
