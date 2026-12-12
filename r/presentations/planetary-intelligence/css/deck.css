@@ -185,6 +185,7 @@ ul, ol { list-style: none; }
 .l-title .subtitle { margin-top: 34px; max-width: 980px; }
 .l-title .art { position: absolute; right: var(--px); top: 170px; width: 560px; }
 .l-title .art .shape { width: 100%; }
+.l-title .hint { position: absolute; right: var(--px); bottom: 50px; color: var(--ink-faint); font-size: 13px; letter-spacing: .04em; }
 .l-title .credit { position: absolute; right: var(--px); bottom: 50px; color: var(--ink-soft); font-size: 12px; }
 
 /* 2 · Agenda */
