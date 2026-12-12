@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planetary Intelligence</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preload" href="../assets/fonts/haffer-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/haffer-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/haffer-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ld-proxy-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/deck.css">
+</head>
+<body>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<path id="p-7" fill-rule="evenodd" clip-rule="evenodd" d="M55.3125 0.801092C50.8942 0.801097 47.3125 4.38285 47.3125 8.80115L47.3128 36.7639L47.2732 43.078C43.5885 43.054 39.0378 43.0549 35.222 43.0628C30.8767 43.0717 27.3451 46.559 27.2665 50.9036L26.8607 73.3489C26.7812 77.7482 23.164 81.2574 18.7644 81.2037L8.3143 81.0761C3.85816 81.0217 0.216632 84.6191 0.216641 89.0756L0.216685 112.8C0.216693 117.218 3.79895 120.8 8.21757 120.8L44.6361 120.796L70.9331 120.796C75.3224 120.796 78.892 117.259 78.9328 112.87L79.2217 81.7714L112.176 81.9369C116.61 81.9592 120.217 78.371 120.217 73.937L120.217 39.0936C120.217 37.7066 119.856 36.3434 119.17 35.1378L101.937 4.84521C100.515 2.34514 97.8596 0.801044 94.9833 0.801053L55.3125 0.801092ZM79.2217 81.7714L79.5042 51.3756C79.5452 46.9575 76.0018 43.3427 71.5837 43.3017L48.8075 43.0901C48.3172 43.0855 47.8042 43.0815 47.2732 43.078L47.0819 73.6C47.0542 78.0221 50.6195 81.6278 55.0416 81.65L79.2217 81.7714Z"/>
+<clipPath id="shape-7" clipPathUnits="objectBoundingBox"><path transform="scale(0.00826 0.00826)" clip-rule="evenodd" d="M55.3125 0.801092C50.8942 0.801097 47.3125 4.38285 47.3125 8.80115L47.3128 36.7639L47.2732 43.078C43.5885 43.054 39.0378 43.0549 35.222 43.0628C30.8767 43.0717 27.3451 46.559 27.2665 50.9036L26.8607 73.3489C26.7812 77.7482 23.164 81.2574 18.7644 81.2037L8.3143 81.0761C3.85816 81.0217 0.216632 84.6191 0.216641 89.0756L0.216685 112.8C0.216693 117.218 3.79895 120.8 8.21757 120.8L44.6361 120.796L70.9331 120.796C75.3224 120.796 78.892 117.259 78.9328 112.87L79.2217 81.7714L112.176 81.9369C116.61 81.9592 120.217 78.371 120.217 73.937L120.217 39.0936C120.217 37.7066 119.856 36.3434 119.17 35.1378L101.937 4.84521C100.515 2.34514 97.8596 0.801044 94.9833 0.801053L55.3125 0.801092ZM79.2217 81.7714L79.5042 51.3756C79.5452 46.9575 76.0018 43.3427 71.5837 43.3017L48.8075 43.0901C48.3172 43.0855 47.8042 43.0815 47.2732 43.078L47.0819 73.6C47.0542 78.0221 50.6195 81.6278 55.0416 81.65L79.2217 81.7714Z"/></clipPath>
+<path id="p-8" fill-rule="evenodd" clip-rule="evenodd" d="M113 120C117.418 120 121 116.418 121 112L121 78.3084C121 73.8901 117.418 70.3084 113 70.3084L79.5021 70.3084L79.381 61.3988C79.3208 56.978 82.858 53.3466 87.2789 53.2906L113.101 52.9635C117.48 52.908 121 49.3429 121 44.9641L121 8C121 3.58172 117.418 3.10964e-07 113 6.94552e-07L82.6928 3.32578e-06C80.508 3.51546e-06 78.4182 0.893566 76.9088 2.47316L41.7296 39.2889C40.2202 40.8685 38.1305 41.7621 35.9457 41.7621L8.00241 41.7621C3.58037 41.7621 -0.00291238 45.3497 0.00242096 49.7717L0.0442636 84.5107C0.0495817 88.9248 3.62907 92.5005 8.04316 92.5011L39.5099 92.5054L39.4057 111.957C39.382 116.392 42.9706 120 47.4056 120L113 120ZM39.5099 92.5054L71.6935 92.5099C76.1547 92.5105 79.7545 88.8619 79.6938 84.4011L79.5021 70.3084L47.586 70.3084C43.1844 70.3084 39.6097 73.8641 39.5861 78.2656L39.5099 92.5054Z"/>
+<clipPath id="shape-8" clipPathUnits="objectBoundingBox"><path transform="scale(0.00826 0.00826)" clip-rule="evenodd" d="M113 120C117.418 120 121 116.418 121 112L121 78.3084C121 73.8901 117.418 70.3084 113 70.3084L79.5021 70.3084L79.381 61.3988C79.3208 56.978 82.858 53.3466 87.2789 53.2906L113.101 52.9635C117.48 52.908 121 49.3429 121 44.9641L121 8C121 3.58172 117.418 3.10964e-07 113 6.94552e-07L82.6928 3.32578e-06C80.508 3.51546e-06 78.4182 0.893566 76.9088 2.47316L41.7296 39.2889C40.2202 40.8685 38.1305 41.7621 35.9457 41.7621L8.00241 41.7621C3.58037 41.7621 -0.00291238 45.3497 0.00242096 49.7717L0.0442636 84.5107C0.0495817 88.9248 3.62907 92.5005 8.04316 92.5011L39.5099 92.5054L39.4057 111.957C39.382 116.392 42.9706 120 47.4056 120L113 120ZM39.5099 92.5054L71.6935 92.5099C76.1547 92.5105 79.7545 88.8619 79.6938 84.4011L79.5021 70.3084L47.586 70.3084C43.1844 70.3084 39.6097 73.8641 39.5861 78.2656L39.5099 92.5054Z"/></clipPath>
+<path id="p-10" fill-rule="evenodd" clip-rule="evenodd" d="M72.9624 0C77.386 0 80.97 3.59005 80.9624 8.01366L80.9031 42.6956L113 42.6956C117.418 42.6956 121 46.2773 121 50.6956L121 112C121 116.418 117.418 120 113 120H82.1741C79.0761 120 76.2565 118.211 74.9366 115.408L57.4825 78.3462H7.99999C3.58171 78.3462 -1.14441e-05 74.7645 -1.14441e-05 70.3462L-1.14441e-05 43.0686C-1.14441e-05 40.9126 0.870174 38.8479 2.41336 37.3423L38.3582 2.27378C39.8524 0.815985 41.8573 0 43.9448 0L72.9624 0ZM57.4825 78.3462L46.0658 54.104C43.567 48.7979 47.4383 42.6956 53.3034 42.6956H80.9031L80.8559 70.3599C80.8484 74.7728 77.2688 78.3462 72.8559 78.3462L57.4825 78.3462Z"/>
+<clipPath id="shape-10" clipPathUnits="objectBoundingBox"><path transform="scale(0.00826 0.00826)" clip-rule="evenodd" d="M72.9624 0C77.386 0 80.97 3.59005 80.9624 8.01366L80.9031 42.6956L113 42.6956C117.418 42.6956 121 46.2773 121 50.6956L121 112C121 116.418 117.418 120 113 120H82.1741C79.0761 120 76.2565 118.211 74.9366 115.408L57.4825 78.3462H7.99999C3.58171 78.3462 -1.14441e-05 74.7645 -1.14441e-05 70.3462L-1.14441e-05 43.0686C-1.14441e-05 40.9126 0.870174 38.8479 2.41336 37.3423L38.3582 2.27378C39.8524 0.815985 41.8573 0 43.9448 0L72.9624 0ZM57.4825 78.3462L46.0658 54.104C43.567 48.7979 47.4383 42.6956 53.3034 42.6956H80.9031L80.8559 70.3599C80.8484 74.7728 77.2688 78.3462 72.8559 78.3462L57.4825 78.3462Z"/></clipPath>
+<path id="p-11" fill-rule="evenodd" clip-rule="evenodd" d="M65.6875 0.801092C70.1058 0.801097 73.6875 4.38285 73.6875 8.80115L73.6872 36.7639L73.7268 43.078C77.4115 43.054 81.9622 43.0549 85.778 43.0628C90.1233 43.0717 93.6549 46.559 93.7335 50.9036L94.1393 73.3489C94.2188 77.7482 97.836 81.2574 102.236 81.2037L112.686 81.0761C117.142 81.0217 120.783 84.6191 120.783 89.0756L120.783 112.8C120.783 117.218 117.201 120.8 112.782 120.8L76.3639 120.796L50.0669 120.796C45.6776 120.796 42.108 117.259 42.0672 112.87L41.7783 81.7714L8.82352 81.9369C4.3896 81.9592 0.783345 78.371 0.783348 73.937L0.783353 39.0936C0.783348 37.7066 1.14397 36.3434 1.82984 35.1378L19.0632 4.84521C20.4855 2.34514 23.1404 0.801044 26.0167 0.801053L65.6875 0.801092ZM41.7783 81.7714L41.4958 51.3756C41.4548 46.9575 44.9982 43.3427 49.4163 43.3017L72.1925 43.0901C72.6828 43.0855 73.1958 43.0815 73.7268 43.078L73.9181 73.6C73.9458 78.0221 70.3805 81.6278 65.9584 81.65L41.7783 81.7714Z"/>
+<clipPath id="shape-11" clipPathUnits="objectBoundingBox"><path transform="scale(0.00826 0.00826)" clip-rule="evenodd" d="M65.6875 0.801092C70.1058 0.801097 73.6875 4.38285 73.6875 8.80115L73.6872 36.7639L73.7268 43.078C77.4115 43.054 81.9622 43.0549 85.778 43.0628C90.1233 43.0717 93.6549 46.559 93.7335 50.9036L94.1393 73.3489C94.2188 77.7482 97.836 81.2574 102.236 81.2037L112.686 81.0761C117.142 81.0217 120.783 84.6191 120.783 89.0756L120.783 112.8C120.783 117.218 117.201 120.8 112.782 120.8L76.3639 120.796L50.0669 120.796C45.6776 120.796 42.108 117.259 42.0672 112.87L41.7783 81.7714L8.82352 81.9369C4.3896 81.9592 0.783345 78.371 0.783348 73.937L0.783353 39.0936C0.783348 37.7066 1.14397 36.3434 1.82984 35.1378L19.0632 4.84521C20.4855 2.34514 23.1404 0.801044 26.0167 0.801053L65.6875 0.801092ZM41.7783 81.7714L41.4958 51.3756C41.4548 46.9575 44.9982 43.3427 49.4163 43.3017L72.1925 43.0901C72.6828 43.0855 73.1958 43.0815 73.7268 43.078L73.9181 73.6C73.9458 78.0221 70.3805 81.6278 65.9584 81.65L41.7783 81.7714Z"/></clipPath>
+<path id="p-12" fill-rule="evenodd" clip-rule="evenodd" d="M113 120C117.418 120 121 116.418 121 112L121 78.3084C121 73.8901 117.418 70.3084 113 70.3084L79.5021 70.3084L79.381 61.3988C79.3208 56.978 82.858 53.3466 87.2789 53.2906L113.101 52.9635C117.48 52.908 121 49.3429 121 44.9641L121 8C121 3.58172 117.418 3.10964e-07 113 6.94552e-07L82.6928 3.32578e-06C80.508 3.51546e-06 78.4182 0.893566 76.9088 2.47316L41.7296 39.2889C40.2202 40.8685 38.1305 41.7621 35.9457 41.7621L8.00241 41.7621C3.58037 41.7621 -0.00291238 45.3497 0.00242096 49.7717L0.0442636 84.5107C0.0495817 88.9248 3.62907 92.5005 8.04316 92.5011L39.5099 92.5054L39.4057 111.957C39.382 116.392 42.9706 120 47.4056 120L113 120ZM39.5099 92.5054L71.6935 92.5099C76.1547 92.5105 79.7545 88.8619 79.6938 84.4011L79.5021 70.3084L47.586 70.3084C43.1844 70.3084 39.6097 73.8641 39.5861 78.2656L39.5099 92.5054Z"/>
+<clipPath id="shape-12" clipPathUnits="objectBoundingBox"><path transform="scale(0.00826 0.00826)" clip-rule="evenodd" d="M113 120C117.418 120 121 116.418 121 112L121 78.3084C121 73.8901 117.418 70.3084 113 70.3084L79.5021 70.3084L79.381 61.3988C79.3208 56.978 82.858 53.3466 87.2789 53.2906L113.101 52.9635C117.48 52.908 121 49.3429 121 44.9641L121 8C121 3.58172 117.418 3.10964e-07 113 6.94552e-07L82.6928 3.32578e-06C80.508 3.51546e-06 78.4182 0.893566 76.9088 2.47316L41.7296 39.2889C40.2202 40.8685 38.1305 41.7621 35.9457 41.7621L8.00241 41.7621C3.58037 41.7621 -0.00291238 45.3497 0.00242096 49.7717L0.0442636 84.5107C0.0495817 88.9248 3.62907 92.5005 8.04316 92.5011L39.5099 92.5054L39.4057 111.957C39.382 116.392 42.9706 120 47.4056 120L113 120ZM39.5099 92.5054L71.6935 92.5099C76.1547 92.5105 79.7545 88.8619 79.6938 84.4011L79.5021 70.3084L47.586 70.3084C43.1844 70.3084 39.6097 73.8641 39.5861 78.2656L39.5099 92.5054Z"/></clipPath>
+<path id="p-14" fill-rule="evenodd" clip-rule="evenodd" d="M102.311 42.2754L112.858 42.2759C117.336 42.2762 121 45.911 121 50.3541V57.0495L121 88.3932C121 90.7903 119.092 92.7337 116.678 92.7967L106.874 93.0524C104.045 93.1262 101.484 94.6736 100.135 97.125L89.7874 115.925C88.4023 118.441 85.7438 120 82.8367 120L48.6618 120C44.183 120 40.519 116.365 40.519 111.922L40.519 92.684L40.519 69.3761H8C3.58172 69.3761 0 65.7943 0 61.3761V41.9597L0.00702486 7.99842C0.00793864 3.5808 3.58939 7.62939e-05 8.00702 7.62939e-05H43.6703C45.9294 7.62939e-05 48.0831 0.955185 49.5996 2.6295L58.7763 12.7609C60.2929 14.4352 62.4466 15.3903 64.7056 15.3903H72.9948C77.4131 15.3903 80.9948 18.9721 80.9948 23.3903V42.2754H102.311ZM80.9948 42.2754V61.3761C80.9948 65.7943 77.4131 69.3761 72.9948 69.3761H40.519V50.1334C40.519 45.7761 44.0477 42.2754 48.4399 42.2754L80.9948 42.2754Z"/>
+<clipPath id="shape-14" clipPathUnits="objectBoundingBox"><path transform="scale(0.00826 0.00826)" clip-rule="evenodd" d="M102.311 42.2754L112.858 42.2759C117.336 42.2762 121 45.911 121 50.3541V57.0495L121 88.3932C121 90.7903 119.092 92.7337 116.678 92.7967L106.874 93.0524C104.045 93.1262 101.484 94.6736 100.135 97.125L89.7874 115.925C88.4023 118.441 85.7438 120 82.8367 120L48.6618 120C44.183 120 40.519 116.365 40.519 111.922L40.519 92.684L40.519 69.3761H8C3.58172 69.3761 0 65.7943 0 61.3761V41.9597L0.00702486 7.99842C0.00793864 3.5808 3.58939 7.62939e-05 8.00702 7.62939e-05H43.6703C45.9294 7.62939e-05 48.0831 0.955185 49.5996 2.6295L58.7763 12.7609C60.2929 14.4352 62.4466 15.3903 64.7056 15.3903H72.9948C77.4131 15.3903 80.9948 18.9721 80.9948 23.3903V42.2754H102.311ZM80.9948 42.2754V61.3761C80.9948 65.7943 77.4131 69.3761 72.9948 69.3761H40.519V50.1334C40.519 45.7761 44.0477 42.2754 48.4399 42.2754L80.9948 42.2754Z"/></clipPath>
+</defs></svg>
+<div class="viewport">
+<main class="deck" id="deck" aria-roledescription="slide deck" aria-label="Information infrastructure for planetary intelligence">
+
+<!-- 1 · TITLE (template: Presentation Title) -->
+<section class="slide l-title" data-title="Title">
+  <div class="frame">
+    <span class="mono date" data-a="fade">December 2026</span>
+    <span class="mono conf" data-a="fade">Confidential | Not for distribution</span>
+    <div class="title">
+      <h1 class="t-title words">Information infrastructure for planetary intelligence</h1>
+      <p class="t-lede subtitle" data-a="up" style="--d:.55s">An initiative to build the open data, models, evaluations and infrastructure that lets AI see Earth for public benefit and nature restoration</p>
+    </div>
+    <div class="art" data-a="shape" style="--d:.3s"><div class="shape shape--12"><img src="../assets/img/aucanquilcha.jpg" alt=""></div></div>
+    <span class="mono hint" data-a="fade" style="--d:1.2s">← → or swipe&nbsp;&nbsp;·&nbsp;&nbsp;F fullscreen</span>
+  </div>
+</section>
+
+<!-- 2 · MISSION (template: split with shape) -->
+<section class="slide l-split" data-title="Mission" data-noconf>
+  <div class="frame">
+    <div class="text">
+      <span class="label">Mission</span>
+      <span class="rule"></span>
+      <div class="main">
+        <p class="t-big words" style="font-size:54px">Make sure the AI systems we will increasingly rely on are built on a true picture of the living Earth, and put that knowledge in the hands of <b>those who protect and restore nature, and the communities that depend on it</b>, so they can act sooner, with more certainty, and more imagination.</p>
+      </div>
+      <span class="cross-v"></span><span class="cross-h"></span>
+    </div>
+    <figure class="img">
+      <img src="../assets/img/bg-grass.jpg" alt="">
+      <svg class="shape-mark" viewBox="0 0 121 121" aria-hidden="true" data-a="shape" style="--d:.35s"><use href="#p-8" class="mark"/></svg>
+    </figure>
+  </div>
+</section>
+
+<!-- 4 · STRATEGY (template: Three Column w/ Images) -->
+<section class="slide l-cols l-cols-img" data-title="Strategy">
+  <div class="frame">
+    <span class="label">Strategy</span>
+    <div class="head"><h2 class="t-h words">Three moves toward <b>one public-interest stack.</b></h2></div>
+    <div class="grid cols cols-3" style="top:330px">
+      <div data-a="up" style="--d:.2s"><div class="shape shape--7"><img src="../assets/img/tex-grass.jpg" alt=""></div><h3 class="col-title">Build shared Earth AI infrastructure</h3><p class="t-body">Open data, Earth models that understand time, and hosted compute, so no one protecting nature or serving the public starts from scratch.</p></div>
+      <div data-a="up" style="--d:.32s"><div class="shape shape--8"><img src="../assets/img/tex-rock.jpg" alt=""></div><h3 class="col-title">Equip those on the front line to use it well</h3><p class="t-body">Engineers and designers embedded with frontline teams, building agents with them, then handing over to local partners.</p></div>
+      <div data-a="up" style="--d:.44s"><div class="shape shape--14"><img src="../assets/img/tex-dune.jpg" alt=""></div><h3 class="col-title">Align development with public interest</h3><p class="t-body">A public scoreboard so AI labs compete on outcomes for nature and people, shared standards, and safeguards against misuse.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · WHAT IS NEEDED (template: Three Data Points) -->
+<section class="slide l-cols" data-title="What is needed">
+  <div class="frame">
+    <span class="label">What is needed</span>
+    <div class="head"><h2 class="t-h words">An initiative to build the open information infrastructure that lets AI <b>see Earth for nature and the public good</b></h2></div>
+    <div class="grid cols cols-3 ruled" style="top:420px">
+      <div class="stat" data-a="up" style="--d:.25s"><span class="mono stat-lab">Plan</span><div class="stat-num" data-count="150" data-prefix="$" data-suffix="m">$150m</div><p class="t-body">Critical infrastructure that gives nature and public benefit a head start</p></div>
+      <div class="stat" data-a="up" style="--d:.37s"><span class="mono stat-lab">Ask</span><div class="stat-num" data-count="100" data-prefix="$" data-suffix="m">$100m</div><p class="t-body">Anchor grant requested from a major AI foundation</p></div>
+      <div class="stat" data-a="up" style="--d:.49s"><span class="mono stat-lab">Beneficiaries</span><div class="stat-num" data-count="12" data-suffix="+">12+</div><p class="t-body">Organizations with proven impact, ready to grow</p></div>
+    </div>
+    <p class="t-small muted" data-a="fade" style="--d:.8s;position:absolute;left:80px;right:80px;bottom:120px;max-width:1500px">The initiative assembles projects and organizations to deliver the infrastructure required to ensure that Earth AI benefits all of humanity and is safeguarded against misuse, starting with conservation and nature restoration, water and climate, and extending to disaster risk, health, food and peace.</p>
+  </div>
+</section>
+
+<!-- 6 · CONTENTS (template: Agenda) -->
+<section class="slide l-agenda" data-title="Contents">
+  <div class="frame">
+    <span class="label">Contents</span>
+    <ol class="list">
+      <li data-a="up" style="--d:.15s"><a href="#6"><span class="n">01.</span><span class="t">Why now</span><span class="d">An inflection point in Earth AI</span></a></li>
+      <li data-a="up" style="--d:.23s"><a href="#10"><span class="n">02.</span><span class="t">The stack</span><span class="d">Seven lines of work</span></a></li>
+      <li data-a="up" style="--d:.31s"><a href="#20"><span class="n">03.</span><span class="t">Applications</span><span class="d">Twelve verticals</span></a></li>
+      <li data-a="up" style="--d:.39s"><a href="#26"><span class="n">04.</span><span class="t">Impact evaluation</span><span class="d">Value to society by 2030</span></a></li>
+      <li data-a="up" style="--d:.47s"><a href="#31"><span class="n">A.</span><span class="t">Appendix: impact evaluation</span><span class="d">Method, range, measurement</span></a></li>
+    </ol>
+    <div class="side" data-a="shape" style="--d:.4s"><div class="shape shape--11"><img src="../assets/img/tex-sand.jpg" alt=""></div></div>
+  </div>
+</section>
+
+<!-- 7 · 01 WHY NOW (template: colored folder with numeral) -->
+<section class="slide l-chapter" data-title="01 Why now" data-nofoot>
+  <div class="frame">
+    <div class="folder inset is-beige" data-a="rise">
+      <div class="num"><span class="numeral">01</span></div>
+      <div class="bl">
+        <div><span class="tick"></span><span class="mono" style="display:block;margin-bottom:22px">Chapter</span><h2 class="t-section words" style="--d:.4s">Why now</h2></div>
+        <p class="t-lede" data-a="up" style="--d:.7s">We are at an inflection point in Earth AI capabilities: our highest-leverage moment to shape its course toward nature and public benefit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · WHY IT MATTERS (template: Six Column + data points) -->
+<section class="slide l-cols" data-title="Why it matters">
+  <div class="frame">
+    <span class="label">Why it matters</span>
+    <div class="head"><h2 class="t-h words">Earth AI already demonstrates significant value, <b>but it’s just a fraction of what is possible</b></h2></div>
+    <div class="grid cols cols-3x2 ruled" style="top:390px">
+      <div class="stat" data-a="up" style="--d:.2s"><div class="stat-num sm" data-count="57000">57,000</div><p class="t-small">people in Togo’s poorest areas enrolled for emergency cash, targeted with satellite and phone data</p><span class="mono src">GiveDirectly, Government of Togo</span></div>
+      <div class="stat" data-a="up" style="--d:.28s"><div class="stat-num sm" data-count="1.8" data-decimals="1" data-suffix="B">1.8B</div><p class="t-small">buildings mapped across Africa, Asia and Latin America to plan vaccination and electrification</p><span class="mono src">OpenStreetMap</span></div>
+      <div class="stat" data-a="up" style="--d:.36s"><div class="stat-num sm" data-count="100" data-suffix="x">100x</div><p class="t-small">faster maps of invasive species for the US Forest Service using an open Earth model</p><span class="mono src">Understory</span></div>
+      <div class="stat" data-a="up" style="--d:.44s"><div class="stat-num sm" data-count="400" data-suffix="+">400+</div><p class="t-small">sanctions or penalties against illegal fishing vessels in 2025, from satellite-based vessel monitoring</p><span class="mono src">Global Fishing Watch</span></div>
+      <div class="stat" data-a="up" style="--d:.52s"><div class="stat-num sm" data-count="900" data-suffix="M+">900M+</div><p class="t-small">assets tracked monthly in an open emissions inventory, using satellite imagery and AI</p><span class="mono src">Climate TRACE</span></div>
+      <div class="stat" data-a="up" style="--d:.60s"><div class="stat-num sm"><span data-count="12">12</span> weeks</div><p class="t-small">to find thousands of unmapped stormwater ponds, with a plan to map them nationwide</p><span class="mono src">The Nature Conservancy</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · WHY NOW (template: Three Column) -->
+<section class="slide l-cols" data-title="Why now">
+  <div class="frame">
+    <span class="label">Why now</span>
+    <div class="head"><h2 class="t-h words">Guiding Earth AI at this critical inflection point can <b>unlock and compound its impact</b> for public benefit</h2></div>
+    <div class="grid cols cols-3 ruled low">
+      <div data-a="up" style="--d:.25s"><span class="n-tag">01</span><h3 class="col-title">What’s now possible</h3><p class="t-body">Analysts and AI agents can now search Earth imagery in plain language, combing 10TB of aerial imagery in milliseconds.</p></div>
+      <div data-a="up" style="--d:.37s"><span class="n-tag">02</span><h3 class="col-title">The risk</h3><p class="t-body">The same tools that guide aid after an earthquake or find illegal logging can be used to surveil and target people.</p></div>
+      <div data-a="up" style="--d:.49s"><span class="n-tag">03</span><h3 class="col-title">Who’s missing</h3><p class="t-body">Right now, defense and commercial demand are setting its direction. Conservationists, ecologists, land and water managers, responders and planners are largely absent.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · QUOTE (template: dark statement) -->
+<section class="slide slide--dark l-quote" data-title="Our chance">
+  <div class="frame">
+    <blockquote class="quote" data-a="left"><div><p class="q">This is our chance for high-leverage action to set the course of Earth AI toward nature and the public good.</p></div></blockquote>
+  </div>
+</section>
+
+<!-- 11 · 02 THE STACK (template: texture folder with numeral) -->
+<section class="slide l-chapter" data-title="02 The stack" data-nofoot>
+  <div class="frame">
+    <div class="folder on-image" data-a="rise">
+      <div class="folder__bg"><img src="../assets/img/bg-grass.jpg" alt=""></div>
+      <div class="num on-image"><span class="numeral">02</span></div>
+      <p class="tl t-lede on-image" data-a="up" style="--d:.7s">Seven lines of work, from raw data to forward deployment. Each component has been tested. This initiative puts them into production together for higher-leverage impact.</p>
+      <div class="bl on-image"><div><span class="tick"></span><span class="mono" style="display:block;margin-bottom:22px">Chapter</span><h2 class="t-section words" style="--d:.4s">The stack</h2></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · SEVEN LINES OF WORK -->
+<section class="slide l-cols" data-title="Seven lines of work">
+  <div class="frame">
+    <span class="label">The stack · $150m</span>
+    <div class="head"><h2 class="t-h words">Seven lines of work: from new satellite and ground data to experts on the ground, <b>with guardrails alongside</b></h2></div>
+    <div class="lines">
+      <div class="main">
+        <div class="line" data-a="left" style="--d:.2s"><div><h4>Data collection</h4><p>Community-tasked imagery for crises, training data, and in situ sensing</p></div><span class="amt">$35m</span><span class="bar grow" style="--v:.583;--d:.5s"></span></div>
+        <div class="line" data-a="left" style="--d:.28s"><div><h4>Model training</h4><p>Open AI models that turn satellite images into data that is accessible and searchable</p></div><span class="amt">$8m</span><span class="bar grow" style="--v:.133;--d:.58s"></span></div>
+        <div class="line" data-a="left" style="--d:.36s"><div><h4>Evaluations</h4><p>Public-interest benchmarks, functional evals, eval harnesses to help models better help people</p></div><span class="amt">$20m</span><span class="bar grow" style="--v:.333;--d:.66s"></span></div>
+        <div class="line" data-a="left" style="--d:.44s"><div><h4>Infrastructure</h4><p>Shared pipes that make Earth data fast, cheap and reliable to use for all</p></div><span class="amt">$60m</span><span class="bar grow" style="--v:1;--d:.74s"></span></div>
+        <div class="line" data-a="left" style="--d:.52s"><div><h4>Forward deployment</h4><p>Engineers and designers embedded with governments, NGOs and communities</p></div><span class="amt">$12m</span><span class="bar grow" style="--v:.2;--d:.82s"></span></div>
+      </div>
+      <div class="align is-beige" data-a="up" style="--d:.6s"><div><span class="mono" style="display:block;margin-bottom:14px">Alongside</span><h4>Alignment to public benefit</h4></div><div><p class="t-small">Policy and safety, to support responsible use</p><span class="amt">$10m</span></div></div>
+      <div class="align is-gray" data-a="up" style="--d:.7s"><div><span class="mono" style="display:block;margin-bottom:14px">Alongside</span><h4>Alignment within R&amp;D</h4></div><div><p class="t-small">Shared standards, so everyone’s work ladders up</p><span class="amt">$5m</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13-19 · STACK LINES (template: Text With Image) -->
+<section class="slide l-textimg" data-title="Data collection">
+  <div class="frame">
+    <span class="label">The stack · Data collection</span>
+    <div class="text">
+      <h2 class="t-h words" style="font-size:60px">Eyes in the sky and on the ground</h2>
+      <dl class="dl" data-a="up" style="--d:.3s">
+        <dt class="mono">What it is</dt><dd class="t-small">New satellite imagery and ground measurements, collected for public benefit and free to use. Everything else in the stack is built on this data.</dd>
+        <dt class="mono">Why it matters</dt><dd class="t-small">Commercial imagery can be switched off: in April 2026, Planet withheld Middle East imagery at the US government’s request. Without an open source, responders can lose sight of a crisis just when they need it most.</dd>
+        <dt class="mono">The funding</dt><dd class="t-small">A collection program anchored by Common Space, winner of the 2025 Kluz Prize for PeaceTech: the first independent satellite mission for peace and humanitarian action, where communities decide where the satellites look. Co-designed by 85+ organizations.</dd>
+      </dl>
+      <div class="subs" data-a="up" style="--d:.5s">
+        <div class="sub"><b>Crisis collection</b>Satellites pointed at earthquakes, wildfires and refugee crises on request, imagery shared openly.</div>
+        <div class="sub"><b>Training data</b>High-resolution images of nature and how it changes, to train the model and spot early warning signs.</div>
+        <div class="sub"><b>Ground sensing</b>Sensors that confirm what satellites see: soil carbon towers, fungal network samples, methane detectors.</div>
+      </div>
+    </div>
+    <div class="imgbox" data-a="fade"><img src="../assets/img/nasa-zambezi-delta.jpg" alt=""><span class="mono tag">Line 1 of 7</span><span class="amt">$35m</span></div>
+  </div>
+</section>
+
+<section class="slide l-textimg" data-title="Model training">
+  <div class="frame">
+    <span class="label">The stack · Model training</span>
+    <div class="text">
+      <h2 class="t-h words" style="font-size:60px">Teaching AI to read the planet</h2>
+      <dl class="dl" data-a="up" style="--d:.3s">
+        <dt class="mono">What it is</dt><dd class="t-small">Clay, an open AI model that reads satellite imagery and turns every patch of the planet into a searchable digital summary, called an embedding.</dd>
+        <dt class="mono">Why it matters</dt><dd class="t-small">Every part of the stack depends on this model. Today, plain-language search and change tracking are added on top by individual teams, so each team rebuilds them and results vary.</dd>
+        <dt class="mono">The funding</dt><dd class="t-small">Building text and time into Clay’s next version, so anyone can search the planet in plain language and track how places change, reliably and for free, scored against this initiative’s public-interest benchmarks.</dd>
+      </dl>
+      <div class="subs" data-a="up" style="--d:.5s">
+        <div class="sub"><span class="big"><span data-count="4">4</span> billion</span>Parameters in the next Clay: about six times larger than any open Earth model today.</div>
+        <div class="sub"><span class="big" data-count="504">504</span>GPUs for 60 days on NVIDIA’s cluster, about 726,000 GPU hours. Announced at GTC DC.</div>
+        <div class="sub"><span class="big" data-count="12.2" data-decimals="1" data-prefix="$" data-suffix="m">$12.2m</span>Already committed by NVIDIA, AWS and the Gates Foundation.</div>
+      </div>
+      <p class="t-xs muted" data-a="fade" style="--d:.8s;margin-top:18px">Track record: earlier work funded by Schmidt Futures, the Grantham Foundation, Sequoia Climate Foundation, AWS and the Schmidt Family Foundation; current phase supported by Gates, NVIDIA and AWS.</p>
+    </div>
+    <div class="imgbox" data-a="fade"><img src="../assets/img/dunegrass.jpg" alt=""><span class="mono tag">Line 2 of 7</span><span class="amt">$8m</span></div>
+  </div>
+</section>
+
+<section class="slide l-textimg" data-title="Evaluations">
+  <div class="frame">
+    <span class="label">The stack · Evaluations</span>
+    <div class="text">
+      <h2 class="t-h words" style="font-size:60px">Testing what actually helps people</h2>
+      <dl class="dl" data-a="up" style="--d:.3s">
+        <dt class="mono">What it is</dt><dd class="t-small">Standard tests that score AI models on real public-interest work, such as tracking forest loss, mapping wetlands or spotting flood damage. AI labs use the scores to compare and improve their models.</dd>
+        <dt class="mono">Why it matters</dt><dd class="t-small">Today’s tests score how well a model labels pixels. We need a score that measures what matters, like getting aid to the right place sooner.</dd>
+        <dt class="mono">The funding</dt><dd class="t-small">Working with communities and practitioners to define the tasks that matter, turning those into tests with real-world answers, and testing every model the same way, with results published openly.</dd>
+      </dl>
+      <div class="subs" data-a="up" style="--d:.5s">
+        <div class="sub"><b>Public-interest benchmarks</b>Forest and habitat loss, wetland and mangrove extent, wildfire prevention: scored on real-world outcomes.</div>
+        <div class="sub"><b>Functional evals</b>How people and AI agents use a model across the whole workflow. Inspired by GDPval; in development.</div>
+        <div class="sub"><b>Harnesses &amp; open catalog</b>Shared testing tools labs adopt, plus a searchable catalog of training data from public archives.</div>
+      </div>
+    </div>
+    <div class="imgbox" data-a="fade"><img src="../assets/img/forest.jpg" alt=""><span class="mono tag">Line 3 of 7</span><span class="amt">$20m</span></div>
+  </div>
+</section>
+
+<section class="slide l-textimg" data-title="Infrastructure">
+  <div class="frame">
+    <span class="label">The stack · Infrastructure</span>
+    <div class="text">
+      <h2 class="t-h words" style="font-size:60px">The layer everything else runs on</h2>
+      <dl class="dl" data-a="up" style="--d:.3s">
+        <dt class="mono">What it is</dt><dd class="t-small">The open, shared system that stores the model’s summaries of the whole planet and makes them available to any public-interest app or organization.</dd>
+        <dt class="mono">The largest line</dt><dd class="t-small">This makes the model usable: without it, open models stay as code most organizations can’t run, and every team pays to rebuild the same systems. Storing and analyzing the whole planet is also the costliest part to build and run.</dd>
+        <dt class="mono">The funding</dt><dd class="t-small">Building and running this system, designed hand in hand with the model, much as map servers made web maps usable in every app.</dd>
+      </dl>
+      <div class="subs" data-a="up" style="--d:.5s">
+        <div class="sub"><b>Core database engine</b>Open-source; searches by similarity, time and place at once, and joins results with other data.</div>
+        <div class="sub"><b>Compute next to the data</b>Custom detectors, whole-region scoring, change tracking and real-time alerts, where the data lives.</div>
+        <div class="sub"><b>Tile server and API</b>Standard map layers at any zoom and date, in the formats and tools developers already use.</div>
+      </div>
+    </div>
+    <div class="imgbox" data-a="fade"><img src="../assets/img/nasa-nile-delta-night.jpg" alt="" style="object-position:38% 50%"><span class="mono tag">Line 4 of 7</span><span class="amt">$60m</span></div>
+  </div>
+</section>
+
+<section class="slide l-textimg" data-title="Forward deployment">
+  <div class="frame">
+    <span class="label">The stack · Forward deployment</span>
+    <div class="text">
+      <h2 class="t-h words" style="font-size:60px">People on the ground</h2>
+      <dl class="dl" data-a="up" style="--d:.3s">
+        <dt class="mono">What it is</dt><dd class="t-small">Small teams of engineers and designers who work inside governments, NGOs and community groups, helping them put Earth AI to use in their day-to-day work. People, not a product.</dd>
+        <dt class="mono">Why it matters</dt><dd class="t-small">Most organizations that would benefit from Earth AI don’t yet know what it can do for them. Tools alone don’t change how work gets done; people do.</dd>
+        <dt class="mono">The funding</dt><dd class="t-small">Embedded teams that build working tools alongside partners, typically in 12-week cycles, training staff and helping new ways of working take hold.</dd>
+      </dl>
+      <div class="subs" data-a="up" style="--d:.5s">
+        <div class="sub"><b>Who</b>Conservation and humanitarian nonprofits, civilian public agencies, science institutions, philanthropies.</div>
+        <div class="sub"><b>What</b>Fitting AI into a team’s real workflow and staying until it is used for impact, not demonstrated once.</div>
+        <div class="sub"><b>Out in the world</b>Every engagement is a field test that feeds back into the evaluations, so the stack learns what matters.</div>
+      </div>
+    </div>
+    <div class="imgbox" data-a="fade"><img src="../assets/img/desert.jpg" alt=""><span class="mono tag">Line 5 of 7</span><span class="amt">$12m</span></div>
+  </div>
+</section>
+
+<section class="slide l-textimg" data-title="Public benefit">
+  <div class="frame">
+    <span class="label">Alongside the stack · Public benefit</span>
+    <div class="text">
+      <h2 class="t-h words" style="font-size:60px">Pointed at public benefit</h2>
+      <dl class="dl" data-a="up" style="--d:.3s">
+        <dt class="mono">What it is</dt><dd class="t-small">A dedicated policy and safety team that decides who can use the stack and for what. Open by default, with limits only where misuse is a real risk.</dd>
+        <dt class="mono">Why it matters</dt><dd class="t-small">The same tech that finds a flooded neighborhood can find a convoy or surveil a child. Someone has to decide what it is for, and be able to say no.</dd>
+        <dt class="mono">The funding</dt><dd class="t-small">A standing team that sets limits on what is released, who gets access (vetted, tiered, geofenced) and how it is checked (misuse testing, logging, audits), reporting to the board and an expert advisory council.</dd>
+      </dl>
+      <div class="subs" data-a="up" style="--d:.5s">
+        <div class="sub"><b>Policy</b>With the Aspen Institute: rules for sharing open Earth data in crises, and convenings on governance.</div>
+        <div class="sub"><b>Safety</b>With universities and the public sector: misuse studies, agent stress tests, release practices.</div>
+        <div class="sub"><b>Governance</b>A mission-locked structure, so public benefit is a binding rule, not a promise in a pitch.</div>
+      </div>
+    </div>
+    <div class="imgbox" data-a="fade"><img src="../assets/img/bg-stones.jpg" alt=""><span class="mono tag">Line 6 of 7</span><span class="amt">$10m</span></div>
+  </div>
+</section>
+
+<section class="slide l-textimg" data-title="R&amp;D">
+  <div class="frame">
+    <span class="label">Alongside the stack · R&amp;D</span>
+    <div class="text">
+      <h2 class="t-h words" style="font-size:60px">Keeping builders working together</h2>
+      <dl class="dl" data-a="up" style="--d:.3s">
+        <dt class="mono">What it is</dt><dd class="t-small">Small grants and open-source support that keep the many groups building on Clay using the same formats, tests and tools, so their work fits together.</dd>
+        <dt class="mono">Why it matters</dt><dd class="t-small">Hundreds of tools already run on Clay. If they share data formats and tests, each can build on the others instead of every team reinventing the same work.</dd>
+        <dt class="mono">The funding</dt><dd class="t-small">Makes the infrastructure a true commons, complementing other open efforts. Partners could include MIT, UCL, UC Berkeley and the University of Colorado.</dd>
+      </dl>
+      <div class="subs" data-a="up" style="--d:.5s">
+        <div class="sub"><b>Coordination grants</b>For groups that adopt the shared format, contribute tests or run shared data collections.</div>
+        <div class="sub"><b>Open-source projects</b>Paid maintainers for core software and the data catalog, plus integration bounties.</div>
+        <div class="sub"><b>Shared standards</b>Common ways to describe place, time and provenance, so models and agents interoperate.</div>
+      </div>
+    </div>
+    <div class="imgbox" data-a="fade"><img src="../assets/img/bg-grass.jpg" alt="" style="object-position:20% 50%"><span class="mono tag">Line 7 of 7</span><span class="amt">$5m</span></div>
+  </div>
+</section>
+
+<!-- 20 · FIRST BUILDS (colored mini folders) -->
+<section class="slide l-cols" data-title="First builds">
+  <div class="frame">
+    <span class="label">The stack · First builds</span>
+    <div class="head"><h2 class="t-h words">Four things we build first: <b>day-one priorities</b></h2><p class="t-lede muted" data-a="fade" style="--d:.4s;margin-top:22px">Each fills a critical gap and makes the rest of the stack usable sooner for public benefit.</p></div>
+    <div class="minis">
+      <div class="mini" data-a="up" style="--d:.3s"><div class="folder is-green"><span class="numeral">01</span><span class="mono">Infrastructure / Hardware</span><h3>Hosted data next to GPUs</h3><p>Earth AI models, embeddings and imagery hosted beside GPUs, open to researchers and public-benefit teams.</p><p class="why">Earth Engine, Planetary Computer and Earth on AWS did this for the last era. This does it for Earth AI.</p></div></div>
+      <div class="mini" data-a="up" style="--d:.4s"><div class="folder is-blue"><span class="numeral">02</span><span class="mono">Model training</span><h3>Time in a large Earth model</h3><p>Train the next large open model to understand change over time, not single snapshots.</p><p class="why">Most public decisions turn on what changed and when: a flood rising, a crop failing, a camp growing.</p></div></div>
+      <div class="mini" data-a="up" style="--d:.5s"><div class="folder is-beige"><span class="numeral">03</span><span class="mono">Infrastructure</span><h3>A server for time and space</h3><p>Extend the “tile server” so users zoom through time, from days to decades, as they zoom through space.</p><p class="why">Change becomes a standard and semantic map layer, in the tools developers and analysts already use.</p></div></div>
+      <div class="mini" data-a="up" style="--d:.6s"><div class="folder is-gray"><span class="numeral">04</span><span class="mono">Evaluations</span><h3>Expert workflows as training data</h3><p>Handshake AI’s approach for Earth observation: capture expert workflows as traces that train and test models.</p><p class="why">The experts already exist in Humanitarian OpenStreetMap. What’s missing is the tooling to record how they work.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 21 · 03 APPLICATIONS -->
+<section class="slide l-chapter" data-title="03 Applications" data-nofoot>
+  <div class="frame">
+    <div class="folder on-image" data-a="rise">
+      <div class="folder__bg"><img src="../assets/img/desert.jpg" alt=""></div>
+      <div class="num on-image"><span class="numeral">03</span></div>
+      <p class="tl t-lede on-image" data-a="up" style="--d:.7s">What Earth AI does, and can unlock, for nature and people across twelve verticals.</p>
+      <div class="bl on-image"><div><span class="tick"></span><span class="mono" style="display:block;margin-bottom:22px">Chapter</span><h2 class="t-section words" style="--d:.4s">Applications</h2></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 22-25 · APPLICATIONS (template: Three Column) -->
+<section class="slide l-cols" data-title="Water, forests, and markets">
+  <div class="frame">
+    <span class="label">Applications · 01</span>
+    <div class="head"><h2 class="t-h words"><span class="app-chip is-green"></span>Water, forests, and markets</h2></div>
+    <div class="grid cols cols-3 ruled" style="top:290px">
+      <div class="app" data-a="up" style="--d:.2s"><h4>Water</h4><p class="ask">Stormwater is the fastest-growing source of freshwater pollution, and the systems meant to catch it are unmapped.</p><span class="mono who">The Nature Conservancy</span><p class="tx">When it rains, runoff overwhelms sewers and discharges into rivers and oceans. Hundreds of municipalities struggle to meet federal water-quality mandates, and billions will go to gray infrastructure when green alternatives cost less. A step toward a national inventory of wet and dry stormwater ponds, found from imagery across whole states, gives water managers a baseline that cost has put out of reach until now.</p></div>
+      <div class="app" data-a="up" style="--d:.32s"><h4>Conservation</h4><p class="ask">Local knowledge and satellite data joined, so a community can ask about its own forest and get a cited answer.</p><span class="mono who">Jane Goodall Institute</span><p class="tx">Around Tacare communities in Tanzania and Uganda, forest loss to charcoal extraction is visible from orbit long before it is visible from the village. A smartphone app lets people ask and record observations by voice, in Swahili and Luganda, and an AI advisor answers with citations, joining elders’ knowledge, open data and the observed change. Matching what the satellite sees to the languages people act in turns a detection into a decision.</p></div>
+      <div class="app" data-a="up" style="--d:.44s"><h4>Nature credits</h4><p class="ask">Where to restore, and what changed afterward, measured before anyone goes to the field.</p><span class="mono who">Hasten / Amazon</span><p class="tx">On the Gujarat coast, embeddings find new mangrove planting sites that today require a physical survey, so a proposal can be sized from a desk. In the Upper Yamuna basin, where Amazon funds aquifer recharge, a year-on-year change layer (vegetation, surface water, built-up expansion) shows the funder what its money did. The same measurement that sites the work verifies it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide l-cols" data-title="Crisis and health">
+  <div class="frame">
+    <span class="label">Applications · 02</span>
+    <div class="head"><h2 class="t-h words"><span class="app-chip is-blue"></span>Crisis and health</h2></div>
+    <div class="grid cols cols-3 ruled" style="top:290px">
+      <div class="app" data-a="up" style="--d:.2s"><h4>Disaster response</h4><p class="ask">What is at risk, and what it would cost to rebuild, known before the disaster rather than estimated afterwards.</p><span class="mono who">Asian Development Bank</span><p class="tx">Weak exposure data is a leading source of error in disaster loss models across Asia and the Pacific. A pilot uses free satellite data, open building outlines and Clay embeddings to estimate rebuilding cost at fine resolution, and tests paying reconstruction grants in bands of house footprint. Common Space would add the after: tasked high-resolution collection, so the same pipeline reports damage at building scale within days.</p></div>
+      <div class="app" data-a="up" style="--d:.32s"><h4>Refugee assistance</h4><p class="ask">Long-term refugee settlements are cities no one planned and few have mapped. A comparable picture is the basis for policy.</p><span class="mono who">European Research Council</span><p class="tx">The Comparative Atlas of Long-term Refugee Settlements is mapping 300+ camps as the cities they have become: an open-access atlas that brings urban studies to refugee studies. Clay embeddings make the comparison possible: built form, roof materials, streets and greenery at the site scale; flood risk, deforestation and soils around it, read the same way in every camp.</p></div>
+      <div class="app" data-a="up" style="--d:.44s"><h4>Public health</h4><p class="ask">The environmental cofactors of an outbreak, seen from above weeks before cases reach a clinic.</p><span class="mono who">Resolve to Save Lives</span><p class="tx">Malaria, dengue and cholera begin in pooled water that appears in imagery long before the first case is reported. An exploratory project to find standing water across a whole health district with every satellite pass, and flag the change to the people who can act. For Resolve’s Preventing Epidemics program, a surveillance layer that could scale to every country they work in.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide l-cols" data-title="Security, risk, and exploration">
+  <div class="frame">
+    <span class="label">Applications · 03</span>
+    <div class="head"><h2 class="t-h words"><span class="app-chip is-beige"></span>Security, risk, and exploration</h2></div>
+    <div class="grid cols cols-3 ruled" style="top:290px">
+      <div class="app" data-a="up" style="--d:.2s"><h4>Security</h4><p class="ask">The imagery governments already own, made searchable, so analysts are much, much more productive.</p><span class="mono who">National Geospatial-Intelligence Agency</span><p class="tx">NGA holds 200 PB of commercial imagery, bought for $6b since 2018; about 5% of those pixels have ever been examined. Hosted embeddings over the archive have shown a 100x gain in analyst productivity. The Rapid Capabilities Office is applying them to keep the Foundational Military Intelligence dataset current, so that a building which became a girls’ school is recorded as one before, not after, the strike on Minab in February 2026 that killed more than 150 children.</p></div>
+      <div class="app" data-a="up" style="--d:.32s"><h4>Climate risk</h4><p class="ask">Neighborhood risk that is not yet on the ledger, where policies go unwritten because analysis is too blunt.</p><span class="mono who">LGND / Google X MGA</span><p class="tx">Wildfire risk is set at two scales: the structure and the neighborhood around it. Faster structure-level measures, paired with neighborhood context and Google X’s hazard maps, expose the gap between what a property is charged and what it faces. That gap crowds risk capital into a managing-general-agent program and pays attention to the neighborhood work (defensible space, fuel breaks, hardened homes) that reduces the hazard itself.</p></div>
+      <div class="app" data-a="up" style="--d:.44s"><h4>Moon mapping</h4><p class="ask">The Earth stack applied to the Moon, enabling analysis at a scale not yet possible for lunar missions.</p><span class="mono who">NatGeo / Caltech</span><p class="tx">The Lunar Mapping Initiative will produce the first high-resolution global elevation map of the Moon at human scale. The imagery is organized so every crater can be found and measured, down to those under 5 m in diameter, which planetary scientists use to date surfaces and vet landing sites, and which no survey has ever catalogued globally. A map to look at becomes a surface to query.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide l-cols" data-title="Agriculture, access, and emissions">
+  <div class="frame">
+    <span class="label">Applications · 04</span>
+    <div class="head"><h2 class="t-h words"><span class="app-chip is-gray" style="outline:1px solid var(--line)"></span>Agriculture, access, and emissions</h2></div>
+    <div class="grid cols cols-3 ruled" style="top:290px">
+      <div class="app" data-a="up" style="--d:.2s"><h4>Agriculture</h4><p class="ask">Over 90% of sub-Saharan Africa’s cropland relies on rainfall alone. When the rains begin is the farmer’s hardest decision.</p><span class="mono who">Intl Livestock Research Institute</span><p class="tx">With ILRI and the Global Methane Hub, a larger Earth model improves the agentic AI systems that advise pastoralists across sub-Saharan Africa: near-real-time feed availability with Cornell, and feed libraries that balance nutrition, emissions and livelihoods. The same embeddings serve rice-methane recommendations with MIT, extension-agent context with PxD and Mathematica, and crop breeding.</p></div>
+      <div class="app" data-a="up" style="--d:.32s"><h4>Rural development</h4><p class="ask">A river in flood cuts a village off from school, clinic and market. Knowing where that happens is the first step to a bridge.</p><span class="mono who">Fika</span><p class="tx">900+ trail bridges built, 6.2 million people connected, a 49% annual return on each one. The constraint on building more is knowing where the next crossing should go. Finding footpaths, waterways and informal crossings in imagery across a whole country replaces village-by-village survey with a national map, and turns the Safe Access Index from a sample into a census.</p></div>
+      <div class="app" data-a="up" style="--d:.44s"><h4>Emissions monitoring</h4><p class="ask">Directly observed emissions tied to the facility that produced them, rather than self-reported statistics.</p><span class="mono who">Carbon Mapper / TRACE</span><p class="tx">A plume detected from orbit is a number; a plume attributed to a compressor station owned by a named operator is a liability. Embeddings from free Sentinel-2 imagery classify the infrastructure around each detection, and an ensemble of language models reconciles conflicting ownership records. The result is attribution at the speed of detection, across every basin rather than the handful an analyst can review by hand.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 26 · IMPACT IN PRACTICE (four data points) -->
+<section class="slide l-cols" data-title="Impact in practice">
+  <div class="frame">
+    <span class="label">Impact in practice</span>
+    <div class="head"><h2 class="t-h words">Evidence from projects we know</h2><p class="t-small muted" data-a="fade" style="--d:.4s;margin-top:22px;max-width:1300px">Target impacts from each project’s scope of work: they assume progress that this initiative will help realize, or at least de-risk.</p></div>
+    <div class="grid cols cols-4 nums-fit" style="top:430px">
+      <div class="stat stat-rule" data-a="up" style="--d:.25s"><span class="mono stat-lab">Nature credits</span><div class="stat-num sm">2.5%→0.25%</div><p class="t-xs">of a $100M fund spent on site selection and MRV. About 50 organizations × ~$50K today; an estimated $250K in total on open Earth AI.</p><span class="mono src">TNC × Amazon · Right Now Climate Fund</span></div>
+      <div class="stat stat-rule" data-a="up" style="--d:.35s"><span class="mono stat-lab">Insurance</span><div class="stat-num sm" data-count="25" data-prefix="$" data-suffix="M">$25M</div><p class="t-xs">target: new wildfire cover written within 24 months, for California commercial properties that would not otherwise be insured, where communities mitigate fire risk together.</p><span class="mono src">Bellwether (Google X) × LGND MGA</span></div>
+      <div class="stat stat-rule" data-a="up" style="--d:.45s"><span class="mono stat-lab">Agriculture</span><div class="stat-num sm">−<span data-count="20">20</span>%</div><p class="t-xs">target: replanting in Kenya. Better forecasts of rain onset relative to green-up, plus farming practices, both seen in satellite imagery.</p><span class="mono src">Nimbus (Gates Foundation)</span></div>
+      <div class="stat stat-rule" data-a="up" style="--d:.55s"><span class="mono stat-lab">Water</span><div class="stat-num sm">−<span data-count="25">25</span>%</div><p class="t-xs">target: Chesapeake Bay urban stormwater runoff by end of 2028; the binding constraint on +15% bay grasses, −40% beach closures, +12% shellfish catch.</p><span class="mono src">The Nature Conservancy</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 27 · 04 IMPACT EVALUATION -->
+<section class="slide l-chapter" data-title="04 Impact evaluation" data-nofoot>
+  <div class="frame">
+    <div class="folder on-image" data-a="rise">
+      <div class="folder__bg"><img src="../assets/img/bg-stones.jpg" alt=""></div>
+      <div class="num on-image"><span class="numeral">04</span></div>
+      <p class="tl t-lede on-image" data-a="up" style="--d:.7s">What the initiative is worth to people and nature, how we estimate it, and how it will be run.</p>
+      <div class="bl on-image"><div><span class="tick"></span><span class="mono" style="display:block;margin-bottom:22px">Chapter</span><h2 class="t-section words" style="--d:.4s">Impact evaluation</h2></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 28 · WHY INFRASTRUCTURE MATTERS (template: single quote with image) -->
+<section class="slide l-quoteimg" data-title="Why infrastructure matters">
+  <div class="frame">
+    <span class="label">Impact evaluation · Why infrastructure matters</span>
+    <figure class="img" data-a="scale" style="--d:.1s">
+      <div class="folder on-image" style="inset:0;--tabw:46%">
+        <div class="folder__bg bg-lowered"><img src="../assets/img/cj-cregg.jpg" alt="Allison Janney as C.J. Cregg in The West Wing"></div>
+        <figcaption style="position:absolute;left:34px;right:34px;bottom:30px;color:var(--paper)"><p class="t-xs">Allison Janney as C.J. Cregg, <i>The West Wing</i></p></figcaption>
+      </div>
+    </figure>
+    <div class="right">
+      <p class="t-body" data-a="up" style="--d:.2s;max-width:820px">A tech billionaire asks C.J. Cregg on <i>The West Wing</i> how to spend his fortune on one big problem, from malaria and AIDS in Africa to clean air. Her answer:</p>
+      <blockquote class="quote" data-a="left" style="--d:.45s;margin-top:50px"><div><p class="q">“Blanket the continent with highways, then maybe start on plumbing.”</p><cite class="mono">C.J. Cregg, The West Wing, S7 E21 (“Institutional Memory”)</cite></div></blockquote>
+      <p class="t-lede" data-a="up" style="--d:.8s;margin-top:60px;max-width:840px">It is challenging to estimate the full impact of infrastructure, but we know Earth AI has already unlocked societal impact at scale across many public-benefit domains.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 29 · TWO DATA POINTS -->
+<section class="slide l-cols" data-title="Impact by 2030">
+  <div class="frame">
+    <span class="label">Impact evaluation</span>
+    <div class="head"><h2 class="t-h words">What impact the initiative could deliver <b>by 2030</b></h2></div>
+    <div class="grid cols cols-2" style="top:380px">
+      <div class="stat stat-rule" data-a="up" style="--d:.25s"><div class="stat-num lg" data-count="1.9" data-decimals="1" data-prefix="$" data-suffix="bn+">$1.9bn+</div><p class="t-lede" style="max-width:720px">a year of value to society: lives saved, damage avoided, farm income gained, aid and public money saved, emissions cut</p></div>
+      <div class="stat stat-rule" data-a="up" style="--d:.4s"><div class="stat-num lg"><span data-count="29" data-prefix="$">$29</span> per $1</div><p class="t-lede" style="max-width:720px">in benefits for every dollar spent by us and our partners, well exceeding the best development-investment bar of $15 or more</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 30 · BY DOMAIN (bars) -->
+<section class="slide l-cols" data-title="Impact by domain">
+  <div class="frame">
+    <span class="label">Impact evaluation · By domain</span>
+    <div class="head"><h2 class="t-h words">A subset of use cases in each domain, <b>annual value by 2030</b></h2></div>
+    <ul class="bars compact" style="position:absolute;left:80px;right:80px;top:300px">
+      <li style="--v:1;--d:.2s"><span class="bn">Emissions monitoring<small>Plant emissions made public, methane leaks fixed, cleaner air</small></span><span class="track"><span class="fill"></span><span class="val">$421M</span></span></li>
+      <li style="--v:.855;--d:.26s"><span class="bn">Disaster response<small>Fewer deaths and less damage; faster, cheaper response</small></span><span class="track"><span class="fill"></span><span class="val">$360M</span></span></li>
+      <li style="--v:.625;--d:.32s"><span class="bn">Water<small>Irrigation water saved, leaks found, wells sited from space</small></span><span class="track"><span class="fill"></span><span class="val">$263M</span></span></li>
+      <li style="--v:.603;--d:.38s"><span class="bn">Humanitarian assistance<small>Aid reaches people who would be missed, at lower cost</small></span><span class="track"><span class="fill"></span><span class="val">$254M</span></span></li>
+      <li style="--v:.577;--d:.44s"><span class="bn">Public health<small>Malaria nets, vaccination, outbreak warnings</small></span><span class="track"><span class="fill"></span><span class="val">$243M</span></span></li>
+      <li class="hl" style="--v:.537;--d:.50s"><span class="bn">Nature and conservation<small>Forests kept standing, illegal fishing caught</small></span><span class="track"><span class="fill"></span><span class="val">$226M</span></span></li>
+      <li style="--v:.368;--d:.56s"><span class="bn">Agriculture<small>Higher yields from satellite-based farm advice</small></span><span class="track"><span class="fill"></span><span class="val">$155M</span></span></li>
+      <li style="--v:.045;--d:.62s"><span class="bn">Peace and protection<small>Peacekeeping and monitoring</small></span><span class="track"><span class="fill"></span><span class="val">$19M</span></span></li>
+    </ul>
+    <div class="cols cols-2" data-a="fade" style="--d:1s;position:absolute;left:80px;right:80px;bottom:110px">
+      <p class="t-xs"><b>Counted:</b> only use cases we can practically influence and where we already know there is an opportunity for impact. Every other use case counts as zero, so this is a floor.</p>
+      <p class="t-xs"><b>Estimation method:</b> per use case, value at stake × share reached by new Earth AI users × improvement seen in pilots, minus what would have happened without the initiative.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 32 · GOVERNANCE (split, image) -->
+<section class="slide l-split" data-title="Governance">
+  <div class="frame">
+    <div class="text">
+      <span class="label">Governance</span>
+      <span class="rule"></span>
+      <div class="main">
+        <h2 class="t-big words" style="font-size:58px">The rover had to be put together on Mars. We can put Earth AI together now.</h2>
+        <p class="t-small" data-a="up" style="--d:.6s;margin-top:26px">Every part of this stack is proven. This initiative joins them into one system for scale.</p>
+        <div class="cols cols-2" style="gap:26px 40px;margin-top:50px">
+          <div data-a="up" style="--d:.7s"><h4 class="col-title" style="font-size:22px;margin-bottom:6px">Set the strategy</h4><p class="t-xs">Decide where the money goes, so every project adds up to one stack.</p></div>
+          <div data-a="up" style="--d:.78s"><h4 class="col-title" style="font-size:22px;margin-bottom:6px">Protect the mission</h4><p class="t-xs">Hold every grant to the same safeguards, with the right to say no.</p></div>
+          <div data-a="up" style="--d:.86s"><h4 class="col-title" style="font-size:22px;margin-bottom:6px">Bring others in</h4><p class="t-xs">More funders, governments, AI labs and practitioners around the table.</p></div>
+          <div data-a="up" style="--d:.94s"><h4 class="col-title" style="font-size:22px;margin-bottom:6px">Report openly</h4><p class="t-xs">Publish progress and results openly, so everyone can see what the work delivered.</p></div>
+        </div>
+      </div>
+    </div>
+    <figure class="img">
+      <img src="../assets/img/nasa-mars-rover.jpg" alt="NASA's Perseverance rover on Mars">
+      <span class="mono tag">How the initiative will be run</span>
+      <figcaption><p class="t-small" style="max-width:520px">The first time NASA’s Mars rover was tested as a whole, every part working together, was on Mars.</p><span class="mono" style="font-size:11px;opacity:.85">Image: NASA/JPL-Caltech/MSSS</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 34 · APPENDIX -->
+<section class="slide l-chapter" data-title="Appendix" data-nofoot>
+  <div class="frame">
+    <div class="folder inset is-green" data-a="rise">
+      <div class="num"><span class="numeral">A</span></div>
+      <div class="bl">
+        <div><span class="tick"></span><span class="mono" style="display:block;margin-bottom:22px">Appendix</span><h2 class="t-section words" style="--d:.4s">Impact evaluation</h2></div>
+        <p class="t-lede" data-a="up" style="--d:.7s">How we estimate it, the range of benefit-cost ratios and what drives it, and how we will track and measure impact.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 35 · HOW WE ESTIMATE (template: Number List / five columns) -->
+<section class="slide l-cols" data-title="How we estimate">
+  <div class="frame">
+    <span class="label">Appendix · How we estimate</span>
+    <div class="head"><h2 class="t-h words">How we estimate impact</h2></div>
+    <ol class="grid cols cols-5 ruled" style="top:290px">
+      <li data-a="up" style="--d:.2s"><span class="stat-num sm" style="display:block;margin-bottom:26px">1</span><h3 class="col-title" style="font-size:24px">Which uses do we count?</h3><p class="t-xs">Only uses where Earth AI already works and where the initiative can make a difference in a short timeframe.</p><p class="t-xs muted" style="margin-top:12px">Example: disaster warnings.</p></li>
+      <li data-a="up" style="--d:.28s"><span class="stat-num sm" style="display:block;margin-bottom:26px">2</span><h3 class="col-title" style="font-size:24px">How big is the problem?</h3><p class="t-xs">The lives and money lost each year, as context for the full need and a cap on impact.</p><p class="t-xs muted" style="margin-top:12px">Example: the damage disasters cause each year.</p></li>
+      <li data-a="up" style="--d:.36s"><span class="stat-num sm" style="display:block;margin-bottom:26px">3</span><h3 class="col-title" style="font-size:24px">How much do we reach?</h3><p class="t-xs">Only the part handled by organizations that start using Earth AI because of the initiative.</p><p class="t-xs muted" style="margin-top:12px">Example: the disaster agencies that adopt it.</p></li>
+      <li data-a="up" style="--d:.44s"><span class="stat-num sm" style="display:block;margin-bottom:26px">4</span><h3 class="col-title" style="font-size:24px">How much does Earth AI help?</h3><p class="t-xs">The gains measured in studies and pilots.</p><p class="t-xs muted" style="margin-top:12px">Example: earlier warnings reduce damage.</p></li>
+      <li data-a="up" style="--d:.52s"><span class="stat-num sm" style="display:block;margin-bottom:26px">5</span><h3 class="col-title" style="font-size:24px">What is it worth?</h3><p class="t-xs">Gains converted into dollars, then reduced for the risk of failure and for what would have happened anyway.</p><p class="t-xs muted" style="margin-top:12px">Example: damage avoided, discounted to today.</p></li>
+    </ol>
+    <div class="cols cols-3 ruled" data-a="fade" style="--d:.9s;position:absolute;left:80px;right:80px;bottom:120px">
+      <div><span class="mono" style="font-size:13px">Why it is conservative</span><p class="t-xs" style="margin-top:10px">We leave out uses we don’t focus on, value lives conservatively, count only a few years of benefit, and include our partners’ costs.</p></div>
+      <div><span class="mono" style="font-size:13px">Uncertainty</span><p class="t-xs" style="margin-top:10px">Every input is graded as measured, derived, borrowed from a similar case, or judgment, and we show how the result moves when the least certain inputs move.</p></div>
+      <div><span class="mono" style="font-size:13px">How it compares</span><p class="t-xs" style="margin-top:10px">We follow the Copenhagen Consensus method, so the result compares directly with the best-value development spending.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 36 · THE RANGE (bars) -->
+<section class="slide l-cols" data-title="The range">
+  <div class="frame">
+    <span class="label">Appendix · The range</span>
+    <div class="head"><h2 class="t-h words">We use a central case to size <b>the benefit-cost ratio to society</b></h2></div>
+    <ul class="bars" style="position:absolute;left:80px;right:80px;top:350px">
+      <li style="--v:.697;--d:.2s"><span class="bn">Stricter value of a life<small>Robinson et al. default: $37,600 a life</small></span><span class="track"><span class="ref" style="--x:.4286"><span>Best-buy bar 15:1</span></span><span class="fill"></span><span class="val">24.4:1</span></span></li>
+      <li class="hl" style="--v:.843;--d:.28s"><span class="bn">Central case<small>Copenhagen Consensus basis: $150,000 a life</small></span><span class="track"><span class="ref" style="--x:.4286"></span><span class="fill"></span><span class="val">29.5:1</span></span></li>
+      <li style="--v:.891;--d:.36s"><span class="bn">Wellbeing approach<small>World Bank, <i>Unbreakable</i></small></span><span class="track"><span class="ref" style="--x:.4286"></span><span class="fill"></span><span class="val">31.2:1</span></span></li>
+      <li style="--v:1;--d:.44s"><span class="bn">η = 1<small>GiveWell: each doubling counts the same</small></span><span class="track"><span class="ref" style="--x:.4286"></span><span class="fill cap"></span><span class="val">165:1</span></span></li>
+      <li style="--v:1;--d:.52s"><span class="bn">η = 1.3<small>UK Treasury, Green Book</small></span><span class="track"><span class="ref" style="--x:.4286"></span><span class="fill cap"></span><span class="val">301:1</span></span></li>
+      <li style="--v:1;--d:.60s"><span class="bn">η = 1.6<small>Meta-analysis, Acland and Greenberg 2023</small></span><span class="track"><span class="ref" style="--x:.4286"></span><span class="fill cap"></span><span class="val">557:1</span></span></li>
+    </ul>
+    <div class="cols cols-3 ruled" data-a="fade" style="--d:1s;position:absolute;left:80px;right:80px;bottom:120px">
+      <p class="t-xs">The central case is on the Copenhagen Consensus’s own basis: its value of a life, its 8% discount rate, all costs counted and no extra weights.</p>
+      <p class="t-xs">How much more a dollar matters to a poorer person is a value judgment. The η rows give poorer people’s losses more weight, each with a published source: pick one.</p>
+      <p class="t-xs">The UK Treasury asks for weighted and unweighted results side by side. Bars stop at 35:1.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 37 · HOW WE WILL PROVE IT (dark, table) -->
+<section class="slide slide--dark l-cols" data-title="How we will prove it">
+  <div class="frame">
+    <span class="label">Appendix · How we will prove it</span>
+    <div class="head"><h2 class="t-h words">How we will track and measure impact</h2></div>
+    <div data-a="up" style="--d:.3s;position:absolute;left:80px;right:80px;top:290px">
+      <table class="tr">
+        <thead><tr><th>Level</th><th>What we track</th><th>How and when</th></tr></thead>
+        <tbody>
+          <tr><td>Outputs: what we build</td><td>Hosted data next to GPUs open to researchers; time built into the large model; time-and-space server live; open public-benefit scoreboard; deployments started</td><td>Quarterly, against dated milestones</td></tr>
+          <tr><td>Use: who uses it</td><td>Active users and organizations; queries to the index and API; AI labs running the benchmarks</td><td>Logged continuously from launch</td></tr>
+          <tr><td>Changed practice</td><td>Decisions made with Earth AI; time and cost per analysis, such as days to a damage estimate; teams handed over to local partners</td><td>Partner reporting, every year</td></tr>
+          <tr><td>Impact: for people</td><td>People reached; losses avoided; aid better targeted</td><td>Independent case studies, from year 2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cols cols-3 ruled" data-a="fade" style="--d:.8s;position:absolute;left:80px;right:80px;bottom:120px">
+      <div><span class="mono" style="font-size:13px">Evaluation</span><p class="t-xs" style="margin-top:10px">Value-of-information studies in two or three use cases, starting with early warning. We claim our contribution, not every downstream result.</p></div>
+      <div><span class="mono" style="font-size:13px">Learning</span><p class="t-xs" style="margin-top:10px">Each year we test what the estimates rest on: how much Earth AI improves a decision, how fast partners adopt it, and what would happen without us.</p></div>
+      <div><span class="mono" style="font-size:13px">Accountability</span><p class="t-xs" style="margin-top:10px">Funding released against output and use milestones. Results published openly, including what did not work.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 38 · CLOSING (template: textured folder wordmark) -->
+<section class="slide l-chapter l-close" data-title="Close" data-nofoot>
+  <div class="frame">
+    <div class="folder on-image" data-a="rise">
+      <div class="folder__bg"><img src="../assets/img/forest.jpg" alt=""></div>
+      <div class="top"><span class="mono">Information infrastructure for planetary intelligence</span><span class="mono">Confidential | Not for distribution</span></div>
+      <p class="big words" style="--d:.4s">Let AI see Earth, for nature and the public good.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<script src="../js/deck.js" defer></script>
+</body>
+</html>

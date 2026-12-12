@@ -304,6 +304,8 @@ ul, ol { list-style: none; }
 .bars .val { font-family: var(--mono); font-size: 18px; white-space: nowrap; opacity: 0; transition: opacity .6s ease; transition-delay: calc(var(--d, 0s) + .7s); }
 .slide.is-in .bars .val { opacity: 1; }
 .bars li:hover .fill { background: var(--clay); }
+.bars li.hl .fill { background: var(--clay); }   /* highlighted row, e.g. nature in the nature deck */
+.bars li.hl .val { color: var(--clay); }
 .bars .hl .fill { background: var(--clay); }
 .bars .hl .bn { font-weight: 700; }
 .bars .ref { position: absolute; top: -12px; bottom: -12px; left: calc(var(--x) * 84%); border-left: 1.5px dashed var(--ink); }
