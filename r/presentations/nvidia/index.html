@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legend × NVIDIA</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preload" href="assets/fonts/roobert-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/roobert-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/roobert-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/deck.css">
+</head>
+<body>
+<div class="viewport">
+<main class="deck" id="deck" aria-roledescription="slide deck" aria-label="Legend and NVIDIA: the foundational layer for Earth intelligence">
+
+<!-- 1 · TITLE -->
+<section class="slide l-title" data-title="Title" data-nofoot>
+  <div class="frame">
+    <span class="mono date" data-a="fade">December 2026</span>
+    <span class="mono conf" data-a="fade">Prepared for NVIDIA · Confidential</span>
+    <div class="title">
+      <h1 class="t-title words">Make NVIDIA the foundation of Earth intelligence</h1>
+      <p class="t-lede subtitle" data-a="up" style="--d:.55s">Why acquiring and open-sourcing the Legend stack turns US government demand for Earth observation into demand for NVIDIA GPU hours</p>
+    </div>
+    <div class="terrain" aria-hidden="true"><img src="assets/img/terrain.jpg" alt=""></div>
+    <div class="for mono" data-a="fade" style="--d:.9s"><span class="brand"><i></i>LEGEND</span><span class="x">×</span><span>NVIDIA</span></div>
+    <span class="mono hint" data-a="fade" style="--d:1.2s">→ to advance · O for overview</span>
+  </div>
+</section>
+
+<!-- 2 · THE SHORT VERSION -->
+<section class="slide l-cols" data-title="The short version">
+  <div class="frame">
+    <span class="label">The short version</span>
+    <div class="head"><h2 class="t-h words">Legend has seen government demand for Earth intelligence up close. <b>NVIDIA is best placed to turn it into demand for compute.</b></h2></div>
+    <div class="grid cols cols-3 ruled" style="top:470px">
+      <div data-a="up" style="--d:.25s"><span class="n-tag">01</span><h3 class="col-title">We know the demand</h3><p class="t-body">Through the NGA CRADA, our pilots and our subcontracts, we have seen what the government will buy, and what it costs to deliver.</p></div>
+      <div data-a="up" style="--d:.35s"><span class="n-tag">02</span><h3 class="col-title">Open source turns it into GPU hours</h3><p class="t-body">Cheaper queries mean many more queries. And more of each contract dollar goes to compute instead of professional services.</p></div>
+      <div data-a="up" style="--d:.45s"><span class="n-tag">03</span><h3 class="col-title">The first mover sets the course</h3><p class="t-body">The foundational layer for Earth observation is still unclaimed. It should be NVIDIA, whichever models win.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · CONTENTS -->
+<section class="slide l-agenda" data-title="Contents">
+  <div class="frame">
+    <span class="label">Contents</span>
+    <ol class="list">
+      <li data-a="up" style="--d:.10s"><a href="#4"><span class="n">01</span><span class="t">The opportunity</span><span class="d">Why Legend, why now</span></a></li>
+      <li data-a="up" style="--d:.16s"><a href="#9"><span class="n">02</span><span class="t">The assets</span><span class="d">Technology, team, IP, pipeline</span></a></li>
+      <li data-a="up" style="--d:.22s"><a href="#14"><span class="n">03</span><span class="t">Production infrastructure</span><span class="d">Beyond the demo</span></a></li>
+      <li data-a="up" style="--d:.28s"><a href="#18"><span class="n">04</span><span class="t">GPU demand</span><span class="d">Status quo vs. acquisition</span></a></li>
+      <li data-a="up" style="--d:.34s"><a href="#22"><span class="n">05</span><span class="t">Why open source</span><span class="d">How openness grows the market</span></a></li>
+      <li data-a="up" style="--d:.40s"><a href="#26"><span class="n">→</span><span class="t">First-mover advantage</span><span class="d">The proposal</span></a></li>
+    </ol>
+    <div class="side" data-a="fade" style="--d:.6s">
+      <p class="t-small">Figures marked <span class="tk">like this</span> are placeholders to be filled before the meeting.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · CHAPTER 01 -->
+<section class="slide l-chapter" data-title="01 The opportunity" data-nofoot>
+  <div class="frame">
+    <div class="folder on-image" data-a="rise">
+      <div class="folder__bg"><img src="assets/img/sat-coast.jpg" alt=""></div>
+      <div class="num"><span class="numeral">01</span></div>
+      <div class="bl">
+        <div><span class="tick"></span><span class="mono" style="display:block;margin-bottom:22px">Chapter</span><h2 class="t-section words" style="--d:.4s">The opportunity</h2></div>
+        <p class="t-lede" data-a="up" style="--d:.7s">The government has shown us what it wants from Earth observation. We are the right size to hand that knowledge to NVIDIA.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · WE KNOW THE DEMAND -->
+<section class="slide l-cols" data-title="We know the demand">
+  <div class="frame">
+    <span class="label">We know the demand</span>
+    <div class="head"><h2 class="t-h words">We have an inside view of what the government will pay for, <b>and how it wants it delivered</b></h2></div>
+    <div class="grid cols cols-4 ruled" style="top:430px">
+      <div class="stat" data-a="up" style="--d:.2s"><span class="mono stat-lab">Addressable contracts</span><div class="stat-num md">$<span data-count="8">8</span>B</div><p class="t-small">in contracts over the next four years across NGA, Air Force, Space Force and other branches and divisions</p></div>
+      <div class="stat" data-a="up" style="--d:.28s"><span class="mono stat-lab">NGA CRADA</span><div class="stat-num md"><span class="tk">TK</span></div><p class="t-small">A cooperative R&amp;D agreement with NGA gives us a direct read on requirements, data access and the cost of delivery. <span class="tk">Scope, term, start date</span></p></div>
+      <div class="stat" data-a="up" style="--d:.36s"><span class="mono stat-lab">Pilots</span><div class="stat-num md"><span class="tk">TK</span></div><p class="t-small">Active pilots with mission users, each a test of what analysts will actually query. <span class="tk">Agencies, use cases</span></p></div>
+      <div class="stat" data-a="up" style="--d:.44s"><span class="mono stat-lab">Subcontracts</span><div class="stat-num md"><span class="tk">TK</span></div><p class="t-small">Deals with prime contractors put our stack inside larger programs, and show us their cost structure. <span class="tk">Primes, values</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · IMAGE AGNOSTIC -->
+<section class="slide" data-title="Image agnostic">
+  <div class="frame">
+    <span class="label">Counter-positioned</span>
+    <div style="position:absolute;left:var(--px);top:150px;width:760px">
+      <h2 class="t-h words">We are image agnostic. <b>The constellations cannot be.</b></h2>
+      <p class="t-body" data-a="up" style="--d:.5s;margin-top:34px">Vantor and Planet are building embedding and analytics layers on top of their own pixels. Their business is selling imagery, so their layer is built to favor it.</p>
+      <p class="t-body" data-a="up" style="--d:.6s;margin-top:20px">Missions don't work that way. An analyst needs every source: commercial, government and open, optical and radar. A layer that sits above all of them is the one the government can standardize on.</p>
+      <p class="t-body" data-a="up" style="--d:.7s;margin-top:20px"><b>That neutrality is also what NVIDIA needs.</b> The layer should belong to no single sensor, and should run on NVIDIA hardware.</p>
+    </div>
+    <div class="converge" style="left:960px;right:var(--px);top:170px;bottom:140px" aria-hidden="true">
+      <svg viewBox="0 0 860 720">
+        <text class="small" x="0" y="20">Any sensor</text>
+        <g style="--d:.3s"><text x="0" y="96">Commercial optical</text><path class="flow draw" pathLength="1" d="M220,90 C420,90 420,360 560,360"/></g>
+        <g style="--d:.4s"><text x="0" y="196">Commercial SAR</text><path class="flow draw" pathLength="1" d="M220,190 C420,190 420,360 560,360"/></g>
+        <g style="--d:.5s"><text x="0" y="296">Government sources</text><path class="flow draw" pathLength="1" d="M220,290 C420,290 420,360 560,360"/></g>
+        <g style="--d:.6s"><text x="0" y="396">Sentinel · Landsat</text><path class="flow draw" pathLength="1" d="M220,390 C420,390 420,360 560,360"/></g>
+        <g style="--d:.7s"><text x="0" y="496">Aerial · drone</text><path class="flow draw" pathLength="1" d="M220,490 C420,490 420,360 560,360"/></g>
+        <g style="--d:.8s"><text x="0" y="596" style="fill:var(--ink-soft)">Sensors not yet launched</text><path class="flow draw" pathLength="1" d="M220,590 C420,590 420,360 560,360" style="stroke-dasharray:1;opacity:.35"/></g>
+        <rect class="pop" x="560" y="300" width="150" height="120" rx="16" style="fill:var(--blue);--d:1.2s"/>
+        <text class="pop" x="635" y="355" text-anchor="middle" style="fill:#fff;font-size:20px;--d:1.3s">One layer</text>
+        <text class="pop" x="635" y="382" text-anchor="middle" style="fill:#fff;font-size:15px;--d:1.3s">any model</text>
+        <path class="flow hot dash-flow" d="M710,360 L850,360"/>
+        <text class="small" x="850" y="330" text-anchor="end">Missions</text>
+        <text class="small" x="635" y="470" text-anchor="middle" style="fill:var(--blue)">on NVIDIA</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · RIGHT SIZE, WRONG SHAPE -->
+<section class="slide l-split" data-title="Right size">
+  <div class="frame">
+    <span class="label">Why an acquisition</span>
+    <div class="text">
+      <div class="main">
+        <h2 class="t-h words" style="font-size:56px">The right size to acquire, <b>and the wrong shape to sell to the government alone</b></h2>
+      </div>
+      <div class="low">
+        <div class="cols cols-2" style="gap:0 44px">
+          <div data-a="up" style="--d:.4s"><h3 class="col-title">Right size</h3><p class="t-small">A proven, sensor-agnostic stack and a small, senior team, with no legacy contracts to unwind. <span class="tk">Headcount, burn, cap table summary</span></p></div>
+          <div data-a="up" style="--d:.5s"><h3 class="col-title">Wrong shape</h3><p class="t-small">Long-run federal sales means capture teams, clearances and accreditation. Staffing up in that direction is an unnatural move for Legend, and a slow one.</p></div>
+        </div>
+        <p class="t-small" data-a="up" style="--d:.65s;margin-top:34px;padding-top:24px;border-top:1px solid var(--line)">We also have a fiduciary duty to keep heading toward an exit. Better to choose the partner that makes the market largest.</p>
+      </div>
+    </div>
+    <figure class="media" data-a="fade">
+      <div class="sat"><img src="assets/img/sat-label.jpg" alt="Satellite image of arid land with a labeling prompt asking whether the location contains an orange grove" style="object-position:87% 50%"><div class="gridlines"></div></div>
+      <span class="mono tag">Legend Studio · labeling at scale</span>
+    </figure>
+  </div>
+</section>
+
+<!-- 8 · TWO PATHS -->
+<section class="slide l-cols" data-title="Two paths">
+  <div class="frame">
+    <span class="label">Two paths</span>
+    <div class="head"><h2 class="t-h words">We will hand over go-to-market. <b>The question is to whom.</b></h2></div>
+    <div class="grid vs" style="top:380px">
+      <div class="card" data-a="up" style="--d:.25s">
+        <span class="mono who">Path A</span>
+        <h3>A federal CEO, and Legend goes it alone</h3>
+        <ul>
+          <li><span>Role</span>One more vendor, competing for a slice of $8B</li>
+          <li><span>Compute</span>Buys GPU hours to service its own contracts</li>
+          <li><span>Reach</span>Limited to programs Legend itself can win</li>
+          <li><span>Outcome</span>A good business, and a small one</li>
+        </ul>
+      </div>
+      <div class="card is-blue" data-a="up" style="--d:.38s">
+        <span class="mono who">Path B</span>
+        <h3>Merge with NVIDIA and open the stack</h3>
+        <ul>
+          <li><span>Role</span>The layer every prime builds on</li>
+          <li><span>Compute</span>Every program’s queries run on NVIDIA</li>
+          <li><span>Reach</span>ManTech, Leidos, Planet, Danti, Whitespace, Seekr and more</li>
+          <li><span>Outcome</span>A much larger gain, shared by both sides</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · CHAPTER 02 -->
+<section class="slide l-chapter" data-title="02 The assets" data-nofoot>
+  <div class="frame">
+    <div class="folder inset is-blue" data-a="rise">
+      <div class="num"><span class="numeral">02</span></div>
+      <div class="bl">
+        <div><span class="tick"></span><span class="mono" style="display:block;margin-bottom:22px">Chapter</span><h2 class="t-section words" style="--d:.4s">The assets</h2></div>
+        <p class="t-lede" data-a="up" style="--d:.7s">What NVIDIA would acquire: proprietary technology, a team, background IP with a costed roadmap, and a live pipeline.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · TECHNOLOGY -->
+<section class="slide l-cols" data-title="Technology">
+  <div class="frame">
+    <span class="label">Assets · Technology</span>
+    <div class="head"><h2 class="t-h words">A full stack from pixels to answers, <b>built to work with any sensor and any model</b></h2></div>
+    <div class="minis">
+      <div class="mini" data-a="up" style="--d:.2s"><div class="folder is-mist"><span class="numeral">01</span><h3>Embedding engine</h3><p>Turns imagery from any sensor into embeddings at planetary scale, with any foundation model.</p><p class="why">The GPU-heaviest layer: every new image and model means re-embedding.</p></div></div>
+      <div class="mini" data-a="up" style="--d:.3s"><div class="folder is-ice"><span class="numeral">02</span><h3>Index &amp; retrieval</h3><p>Search the planet by example or by text in seconds, over decades of imagery.</p><p class="why">Every query is a GPU call. Cheaper queries, many more of them.</p></div></div>
+      <div class="mini" data-a="up" style="--d:.4s"><div class="folder is-blue"><span class="numeral">03</span><h3>Labeling &amp; active learning</h3><p>Analyst-in-the-loop training that turns a few examples into a production detector.</p><p class="why">Moves cost from professional services into compute.</p></div></div>
+      <div class="mini" data-a="up" style="--d:.5s"><div class="folder is-night"><span class="numeral">04</span><h3>Geo &amp; Studio</h3><p>An API and SDK for builders and AI agents; a workspace for analyst teams.</p><p class="why">How primes and their analysts would reach the open stack.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · TEAM -->
+<section class="slide l-cols" data-title="Team">
+  <div class="frame">
+    <span class="label">Assets · Team</span>
+    <div class="head"><h2 class="t-h words">A team that has built Earth data infrastructure at <b>Google, Microsoft, NASA and Mapbox</b></h2></div>
+    <div class="grid cols cols-4 ruled" style="top:450px">
+      <div class="stat" data-a="up" style="--d:.2s"><span class="mono stat-lab">People</span><div class="stat-num md"><span class="tk">TK</span></div><p class="t-small">Full-time staff today. <span class="tk">Split by function</span></p></div>
+      <div class="stat" data-a="up" style="--d:.28s"><span class="mono stat-lab">ML &amp; infrastructure</span><div class="stat-num md"><span class="tk">TK</span></div><p class="t-small">Engineers and researchers who built the embedding and retrieval stack.</p></div>
+      <div class="stat" data-a="up" style="--d:.36s"><span class="mono stat-lab">Open source</span><div class="stat-num md">Clay</div><p class="t-small">Team members co-founded Clay, an open foundation model for Earth. We have done this kind of open release before.</p></div>
+      <div class="stat" data-a="up" style="--d:.44s"><span class="mono stat-lab">Government</span><div class="stat-num md"><span class="tk">TK</span></div><p class="t-small">Years of combined federal experience, from inside the government and alongside it. <span class="tk">Clearances</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · BACKGROUND IP AND PLANNED DEVELOPMENT -->
+<section class="slide l-cols" data-title="Background IP">
+  <div class="frame">
+    <span class="label">Assets · Background IP</span>
+    <div class="head"><h2 class="t-h words" style="max-width:1300px">What it has cost to build, <b>and what it will cost to finish</b></h2></div>
+    <div style="position:absolute;left:var(--px);right:var(--px);top:330px">
+      <div class="rows-head mono" data-a="fade" style="--d:.2s"><span>Component</span><span>R&amp;D to date</span><span>Planned, 24 mo</span></div>
+      <div class="rows">
+        <div class="row" data-a="up" style="--d:.25s"><div><h4>Embedding pipeline</h4><p>Sensor-agnostic ingest and embedding, model-swappable</p></div><span class="amt"><span class="tk">$TK</span></span><span class="amt"><span class="tk">$TK</span></span><i class="bar grow" style="--v:.8;--d:.6s"></i></div>
+        <div class="row" data-a="up" style="--d:.32s"><div><h4>Index &amp; retrieval</h4><p>Planet-scale vector search across time</p></div><span class="amt"><span class="tk">$TK</span></span><span class="amt"><span class="tk">$TK</span></span><i class="bar grow" style="--v:.65;--d:.7s"></i></div>
+        <div class="row" data-a="up" style="--d:.39s"><div><h4>Labeling &amp; active learning</h4><p>Few-shot detectors with analysts in the loop</p></div><span class="amt"><span class="tk">$TK</span></span><span class="amt"><span class="tk">$TK</span></span><i class="bar grow" style="--v:.5;--d:.8s"></i></div>
+        <div class="row" data-a="up" style="--d:.46s"><div><h4>Information product infrastructure</h4><p>Version control, collaborative review, workbench integration</p></div><span class="amt"><span class="tk">$TK</span></span><span class="amt"><span class="tk">$TK</span></span><i class="bar grow" style="--v:.25;--d:.9s"></i></div>
+        <div class="row" data-a="up" style="--d:.53s"><div><h4>Accreditation &amp; deployment</h4><p>Classified and air-gapped deployment paths</p></div><span class="amt"><span class="tk">$TK</span></span><span class="amt"><span class="tk">$TK</span></span><i class="bar grow" style="--v:.12;--d:1s"></i></div>
+      </div>
+      <p class="tk-note" data-a="fade" style="--d:1.2s;margin-top:22px">Bars show illustrative completion until costs are filled in</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · PIPELINE AND REVENUE -->
+<section class="slide l-cols" data-title="Pipeline">
+  <div class="frame">
+    <span class="label">Assets · Pipeline &amp; revenue</span>
+    <div class="head"><h2 class="t-h words">Revenue and a pipeline that <b>map directly onto the $8B</b></h2></div>
+    <div style="position:absolute;left:var(--px);right:var(--px);top:380px">
+      <ul class="bars">
+        <li data-a="fade" style="--d:.15s"><span class="bn">Contracted revenue<small>Signed, recognized and backlog</small></span><span class="track"><i class="fill" style="--v:.32;--d:.3s"></i><span class="val"><span class="tk">$TK</span></span></span></li>
+        <li data-a="fade" style="--d:.2s"><span class="bn">NGA CRADA<small>Cooperative R&amp;D, follow-on path</small></span><span class="track"><i class="fill" style="--v:.45;--d:.38s"></i><span class="val"><span class="tk">$TK</span></span></span></li>
+        <li data-a="fade" style="--d:.25s"><span class="bn">Pilots converting<small>Pilot to program of record</small></span><span class="track"><i class="fill" style="--v:.6;--d:.46s"></i><span class="val"><span class="tk">$TK</span></span></span></li>
+        <li data-a="fade" style="--d:.3s"><span class="bn">Subcontracts with primes<small>Teaming and subcontract agreements</small></span><span class="track"><i class="fill" style="--v:.8;--d:.54s"></i><span class="val"><span class="tk">$TK</span></span></span></li>
+        <li class="hl" data-a="fade" style="--d:.35s"><span class="bn"><b>Weighted pipeline</b><small>Probability-weighted, next 24 months</small></span><span class="track"><i class="fill" style="--v:1;--d:.62s"></i><span class="val"><span class="tk">$TK</span></span></span></li>
+      </ul>
+      <p class="tk-note" data-a="fade" style="--d:1.2s;margin-top:22px">Bar lengths illustrative until figures are filled in</p>
+    </div>
+  </div>
+</section>
+
+<!-- 14 · CHAPTER 03 -->
+<section class="slide l-chapter" data-title="03 Production infrastructure" data-nofoot>
+  <div class="frame">
+    <div class="folder is-violet" data-a="rise">
+      <div class="num"><span class="numeral">03</span></div>
+      <div class="bl">
+        <div><span class="tick"></span><span class="mono" style="display:block;margin-bottom:22px">Chapter</span><h2 class="t-section words" style="--d:.4s">Production infrastructure</h2></div>
+        <p class="t-lede" data-a="up" style="--d:.7s">Earth AI has plenty of demos. What it lacks is the plumbing that lets an agency rely on the answers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 · DOWNSTREAM USE -->
+<section class="slide l-split" data-title="Downstream use">
+  <div class="frame">
+    <span class="label">Our perspective</span>
+    <div class="text">
+      <div class="main">
+        <h2 class="t-big words">The infrastructure depends on <span class="blue">how the answer is used</span></h2>
+      </div>
+      <div class="low">
+        <p class="t-lede" data-a="up" style="--d:.5s">A demo answers one question, once. Production answers thousands of questions, again and again, for analysts who have to defend each answer.</p>
+        <p class="t-body" data-a="up" style="--d:.65s;margin-top:26px">So we design from the finished information product backwards: who reviews it, where it lands, how it is versioned, and what it costs per query to keep it current.</p>
+      </div>
+    </div>
+    <figure class="media" data-a="fade" style="top:120px;bottom:120px">
+      <div class="sat"><img src="assets/img/sat-finding.jpg" alt="A detection result card, Finding ID 134, with coordinates and 91 percent confidence, over a satellite image of a road and buildings" style="object-position:0% 50%"><div class="gridlines"></div><span class="reticle" style="left:57%;top:74%"></span></div>
+    </figure>
+  </div>
+</section>
+
+<!-- 16 · DEMO VS PRODUCTION -->
+<section class="slide slide--dark l-cols" data-title="Demo vs production">
+  <div class="frame">
+    <span class="label">Beyond the demo</span>
+    <div class="head"><h2 class="t-h words">What changes between <b>a demo and a program of record</b></h2></div>
+    <div class="grid" style="top:340px;--d:.3s" data-a="up">
+      <table class="tr">
+        <thead><tr><th>&nbsp;</th><th>A demo</th><th>Production</th></tr></thead>
+        <tbody>
+          <tr><td>Inputs</td><td>One sensor, a curated scene</td><td>Every source, arriving continuously</td></tr>
+          <tr><td>Output</td><td>A map or a screenshot</td><td>A versioned information product with provenance</td></tr>
+          <tr><td>People</td><td>A presenter</td><td>Analysts, reviewers and accreditors working together</td></tr>
+          <tr><td>Integration</td><td>A standalone web page</td><td>Inside ESRI and other enterprise workbenches, and in agents</td></tr>
+          <tr><td>Compute</td><td>A one-off GPU job</td><td>Continuous re-embedding and querying: a standing GPU load</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 17 · THE STACK -->
+<section class="slide l-cols" data-title="The production stack">
+  <div class="frame">
+    <span class="label">The production stack</span>
+    <div class="head"><h2 class="t-h words">Five layers between pixels and a decision. <b>We would open source all five, tuned for NVIDIA.</b></h2></div>
+    <div class="stack-flow" aria-hidden="true"><svg viewBox="0 0 1760 20" preserveAspectRatio="none"><path class="draw" pathLength="1" d="M0,10 L1760,10" style="fill:none;stroke:var(--blue);stroke-width:2;--d:.2s"/></svg></div>
+    <div class="stack">
+      <div class="layer open" data-a="up" style="--d:.25s"><span class="k">01</span><h4>Ingest</h4><p>Any sensor, any provider, normalized and tiled as it arrives.</p><div class="meter" style="--v:.35;--d:.9s"><span>GPU intensity</span><i></i></div></div>
+      <div class="layer open" data-a="up" style="--d:.32s"><span class="k">02</span><h4>Embed</h4><p>Any foundation model, run as optimized NVIDIA inference.</p><div class="meter" style="--v:.95;--d:1s"><span>GPU intensity</span><i></i></div></div>
+      <div class="layer open" data-a="up" style="--d:.39s"><span class="k">03</span><h4>Index &amp; query</h4><p>GPU-accelerated vector search across space and time.</p><div class="meter" style="--v:.8;--d:1.1s"><span>GPU intensity</span><i></i></div></div>
+      <div class="layer" data-a="up" style="--d:.46s"><span class="chip">Emerging</span><span class="k">04</span><h4>Information products</h4><p>Version control, collaborative review and provenance for derived layers.</p><div class="meter" style="--v:.45;--d:1.2s"><span>GPU intensity</span><i></i></div></div>
+      <div class="layer" data-a="up" style="--d:.53s"><span class="chip">Emerging</span><span class="k">05</span><h4>Delivery</h4><p>Into ESRI and enterprise workbenches, APIs and agents.</p><div class="meter" style="--v:.55;--d:1.3s"><span>GPU intensity</span><i></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 18 · CHAPTER 04 -->
+<section class="slide l-chapter" data-title="04 GPU demand" data-nofoot>
+  <div class="frame">
+    <div class="folder inset on-image" data-a="rise">
+      <div class="folder__bg"><img src="assets/img/grid-purple.jpg" alt=""></div>
+      <div class="num"><span class="numeral">04</span></div>
+      <div class="bl">
+        <div><span class="tick"></span><span class="mono" style="display:block;margin-bottom:22px">Chapter</span><h2 class="t-section words" style="--d:.4s">GPU demand</h2></div>
+        <p class="t-lede" data-a="up" style="--d:.7s">How many GPU hours does US government demand for Earth intelligence produce, with and without an open stack?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 · TWO SCENARIOS -->
+<section class="slide l-cols" data-title="Two scenarios">
+  <div class="frame">
+    <span class="label">Two scenarios</span>
+    <div class="head"><h2 class="t-h words">Same government demand, two ways to serve it, <b>very different GPU bills</b></h2></div>
+    <div class="grid vs" style="top:380px">
+      <div class="card" data-a="up" style="--d:.25s">
+        <span class="mono who">Status quo</span>
+        <h3>Legend stays an independent vendor</h3>
+        <ul>
+          <li><span>Who serves</span>Legend, on the contracts it wins</li>
+          <li><span>GPU demand</span>Legend buys GPU hours from NVIDIA</li>
+          <li><span>Price / query</span>Proprietary, with margin and services on top</li>
+          <li><span>Cost mix</span>Mostly professional services, a little compute</li>
+        </ul>
+      </div>
+      <div class="card is-blue" data-a="up" style="--d:.38s">
+        <span class="mono who">Acquire + open source</span>
+        <h3>NVIDIA opens the stack to everyone</h3>
+        <ul>
+          <li><span>Who serves</span>ManTech, Leidos, Planet, Danti, Whitespace, Seekr and others, across the $8B</li>
+          <li><span>GPU demand</span>Every program’s queries, run on NVIDIA</li>
+          <li><span>Price / query</span>Falls toward the cost of compute</li>
+          <li><span>Cost mix</span>Compute takes a much larger share</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 20 · TWO MECHANISMS -->
+<section class="slide l-cols" data-title="Two mechanisms">
+  <div class="frame">
+    <span class="label">Two mechanisms</span>
+    <div class="head"><h2 class="t-h words" style="max-width:1200px">Cheaper queries, <b>and a bigger share for compute</b></h2></div>
+    <div style="position:absolute;left:var(--px);top:380px;width:760px">
+      <div data-a="up" style="--d:.3s"><span class="n-tag">01 · Jevons</span><h3 class="col-title">Cheaper queries mean far more queries</h3><p class="t-body">When a question about the Earth costs a tenth as much, agencies ask far more than ten times as many. If demand is elastic (ε above 1), total spending grows as the price falls.</p></div>
+      <div data-a="up" style="--d:.45s;margin-top:44px"><span class="n-tag">02 · Cost mix</span><h3 class="col-title">More of each dollar goes to GPUs</h3><p class="t-body">Today most of the cost of delivering EO intelligence is people: integration, custom pipelines, manual review. Shared open infrastructure turns that work into software, which runs on GPUs.</p></div>
+    </div>
+    <div style="position:absolute;left:1000px;right:var(--px);top:380px;bottom:130px">
+      <div class="spend">
+        <div class="col">
+          <div class="stackbar" style="height:62%;--d:.5s"><div class="svc" style="flex:85">Services</div><div class="gpu" style="flex:15">GPU</div></div>
+          <p class="cap"><b>Status quo</b><br><span class="muted">$2.0B / yr · 15% compute</span></p>
+        </div>
+        <div class="col">
+          <div class="stackbar" style="height:100%;--d:.7s"><div class="svc" style="flex:55">Services</div><div class="gpu" style="flex:45">GPU</div></div>
+          <p class="cap"><b class="blue">Acquire + open source</b><br><span class="muted">$3.2B / yr · 45% compute</span></p>
+        </div>
+      </div>
+      <p class="tk-note" data-a="fade" style="--d:1.2s;margin-top:28px">At the calculator’s default assumptions</p>
+    </div>
+  </div>
+</section>
+
+<!-- 21 · CALCULATOR -->
+<section class="slide" data-title="GPU demand calculator">
+  <div class="frame">
+    <span class="label">GPU demand calculator</span>
+    <div class="calc" id="calc">
+      <div class="controls" data-a="up" style="--d:.15s">
+        <h2 class="h">Set the assumptions</h2>
+        <div class="ctl"><label for="c-spend">Demand curve position <output id="o-spend"></output></label><small>Government spend on EO intelligence at today’s price. $8B over 4 years is $2B a year.</small><input type="range" id="c-spend" min="0.5" max="10" step="0.1" value="2"></div>
+        <div class="ctl"><label for="c-eps">Elasticity of demand, ε <output id="o-eps"></output></label><small>% change in queries for a 1% change in price. Above 1, spend grows as price falls.</small><input type="range" id="c-eps" min="0.3" max="3" step="0.05" value="1.4"></div>
+        <div class="ctl"><label for="c-cut">Price cut per query from open source <output id="o-cut"></output></label><small>Shared infrastructure, no per-seat licences, less custom integration.</small><input type="range" id="c-cut" min="0" max="95" step="1" value="70"></div>
+        <div class="ctl-pair">
+          <div class="ctl"><label for="c-g0">GPU share, status quo <output id="o-g0"></output></label><input type="range" id="c-g0" min="2" max="80" step="1" value="15"></div>
+          <div class="ctl"><label for="c-g1">GPU share, open <output id="o-g1"></output></label><input type="range" id="c-g1" min="2" max="90" step="1" value="45"></div>
+        </div>
+        <div class="ctl-pair">
+          <div class="ctl"><label for="c-n0">NVIDIA share, status quo <output id="o-n0"></output></label><input type="range" id="c-n0" min="0" max="100" step="1" value="70"></div>
+          <div class="ctl"><label for="c-n1">NVIDIA share, open <output id="o-n1"></output></label><input type="range" id="c-n1" min="0" max="100" step="1" value="95"></div>
+        </div>
+        <div class="ctl"><label for="c-rate">Blended price per GPU-hour <output id="o-rate"></output></label><input type="range" id="c-rate" min="0.5" max="8" step="0.05" value="2.5"></div>
+        <button class="reset" id="c-reset" type="button">Reset to defaults</button>
+      </div>
+      <div class="out" data-a="up" style="--d:.3s">
+        <div class="kpis">
+          <div class="kpi"><span class="k">NVIDIA GPU hours / yr · status quo</span><div class="v" id="k-h0"></div></div>
+          <div class="kpi is-blue"><span class="k">Acquire + open source</span><div class="v" id="k-h1"></div></div>
+          <div class="kpi"><span class="k">Multiplier</span><div class="v" id="k-x"></div><span class="sub" id="k-inc"></span></div>
+        </div>
+        <div class="cbars">
+          <div class="cbar"><span class="n">Government spend<small>Status quo</small></span><span class="t"><i class="f" id="b-s0"></i><span class="vv" id="b-s0v"></span></span></div>
+          <div class="cbar os"><span class="n">Government spend<small>Acquire + open source</small></span><span class="t"><i class="f" id="b-s1"></i><span class="vv" id="b-s1v"></span></span></div>
+          <div class="cbar"><span class="n">NVIDIA GPU revenue<small>Status quo, per year</small></span><span class="t"><i class="f" id="b-n0"></i><span class="vv" id="b-n0v"></span></span></div>
+          <div class="cbar os"><span class="n">NVIDIA GPU revenue<small>Acquire + open source</small></span><span class="t"><i class="f" id="b-n1"></i><span class="vv" id="b-n1v"></span></span></div>
+        </div>
+        <div class="curve">
+          <svg id="c-svg" role="img" aria-label="Demand curve for EO queries showing status quo and open-source price points"></svg>
+          <div class="notes">
+            <p><b>Queries:</b> <span id="n-q"></span> the status-quo volume, as the price per query falls along the demand curve.</p>
+            <p><b>Spend:</b> <span id="n-s"></span> total government spend. The shaded areas are price × quantity.</p>
+            <p class="be"><b>Open source wins on NVIDIA GPU revenue for</b> <span id="n-be"></span> at these settings.</p>
+            <p class="rev" id="k-rev"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 22 · CHAPTER 05 -->
+<section class="slide l-chapter" data-title="05 Why open source" data-nofoot>
+  <div class="frame">
+    <div class="folder on-image" data-a="rise">
+      <div class="folder__bg"><img src="assets/img/sat-farmland.jpg" alt=""></div>
+      <div class="num"><span class="numeral">05</span></div>
+      <div class="bl">
+        <div><span class="tick"></span><span class="mono" style="display:block;margin-bottom:22px">Chapter</span><h2 class="t-section words" style="--d:.4s">Why open source</h2></div>
+        <p class="t-lede" data-a="up" style="--d:.7s">Why giving the stack away grows total demand for NVIDIA GPUs, instead of giving the market away.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 23 · THREE ARGUMENTS -->
+<section class="slide l-cols" data-title="Three arguments">
+  <div class="frame">
+    <span class="label">Three arguments</span>
+    <div class="head"><h2 class="t-h words">Three reasons an open stack means more NVIDIA GPU hours, <b>from the simplest to the most ambitious</b></h2></div>
+    <div class="ladder">
+      <div class="rung" data-a="up" style="--d:.25s"><span class="conf">Straightforward</span><h3>Optimized for NVIDIA by default</h3><p>Open code that ships tuned for CUDA, TensorRT and GPU vector search becomes the default way to run EO workloads, so the hours land on NVIDIA.</p></div>
+      <div class="rung" data-a="up" style="--d:.38s"><span class="conf">Straightforward</span><h3>Cheaper to build with embeddings</h3><p>Primes stop rebuilding the same plumbing. Lower cost per query sets off the Jevons effect in the calculator.</p></div>
+      <div class="rung" data-a="up" style="--d:.51s"><span class="conf">Working hypothesis</span><h3>An ecosystem builds what doesn’t exist yet</h3><p>The gap between EO and its effective use is still wide, but its outline is coming into view. An open base lets hundreds of teams build the missing layers, each of them a new GPU workload. <span class="tk">Sharpen before meeting</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 24 · THE MISSING LAYERS -->
+<section class="slide l-split" data-title="The missing layers">
+  <div class="frame">
+    <span class="label">Coming into view</span>
+    <div class="text">
+      <div class="main">
+        <h2 class="t-h words" style="font-size:56px">The missing layer is <b>a content management system for information products</b></h2>
+      </div>
+      <div class="low">
+        <ul class="bars" style="margin-top:0">
+          <li data-a="fade" style="--d:.3s;grid-template-columns:1fr"><span class="bn">Version control<small>Every derived layer tracked, diffed and reproducible as models and imagery change</small></span></li>
+          <li data-a="fade" style="--d:.4s;grid-template-columns:1fr"><span class="bn">Collaborative review<small>Analysts, reviewers and accreditors signing off on the same product</small></span></li>
+          <li data-a="fade" style="--d:.5s;grid-template-columns:1fr"><span class="bn">Enterprise integration<small>Delivered into ESRI and the workbenches agencies already use</small></span></li>
+          <li data-a="fade" style="--d:.6s;grid-template-columns:1fr"><span class="bn">Agents<small>Software that asks the planet questions on its own, constantly</small></span></li>
+        </ul>
+        <p class="t-small" data-a="up" style="--d:.75s;margin-top:28px">None of these exist as products today. Each makes queries routine, and routine queries are GPU hours.</p>
+      </div>
+    </div>
+    <figure class="media" data-a="fade">
+      <div class="sat"><img src="assets/img/sat-coast.jpg" alt="Satellite image of a coastline with red soil and teal water, overlaid with a survey grid"></div>
+    </figure>
+  </div>
+</section>
+
+<!-- 25 · WRITING ON THE WALL -->
+<section class="slide slide--dark l-quote" data-title="Writing on the wall">
+  <div class="frame">
+    <span class="label">We see the writing on the wall</span>
+    <blockquote class="quote" data-a="up" style="--d:.2s">
+      <div>
+        <p class="q">We think NVIDIA is going to build this infrastructure. We can accelerate it, and take the risk out of its adoption, at relatively low cost to NVIDIA.</p>
+        <cite class="mono muted">Legend</cite>
+      </div>
+    </blockquote>
+  </div>
+</section>
+
+<!-- 26 · FIRST MOVER -->
+<section class="slide l-cols" data-title="First mover">
+  <div class="frame">
+    <span class="label">First-mover advantage</span>
+    <div class="head"><h2 class="t-h words">The first mover sets the course of this industry. <b>The window is the next contract cycle.</b></h2></div>
+    <div class="grid cols cols-3 ruled" style="top:460px">
+      <div data-a="up" style="--d:.25s"><span class="n-tag">01</span><h3 class="col-title">Standards get set once</h3><p class="t-body">Embedding formats, query APIs and product schemas harden fast. Whoever ships the reference implementation writes the standard.</p></div>
+      <div data-a="up" style="--d:.35s"><span class="n-tag">02</span><h3 class="col-title">Primes are choosing now</h3><p class="t-body">The teams bidding on the $8B are picking their stacks today. An open, NVIDIA-tuned default is easier to choose than to build.</p></div>
+      <div data-a="up" style="--d:.45s"><span class="n-tag">03</span><h3 class="col-title">Models change, the layer stays</h3><p class="t-body">Foundation models will be replaced every year. The infrastructure beneath them, and the hardware it runs on, will not.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 27 · THE QUESTION AND THE PROPOSAL -->
+<section class="slide slide--blue l-cols" data-title="The proposal">
+  <div class="frame">
+    <span class="label">The proposal</span>
+    <div class="head"><h2 class="t-h words" style="max-width:1500px">How does NVIDIA become the hidden, foundational layer for Earth observation, <span style="color:var(--sky)">no matter the models?</span></h2></div>
+    <div class="grid cols cols-4 ruled" style="top:520px">
+      <div data-a="up" style="--d:.3s"><span class="n-tag" style="color:#fff">01</span><h3 class="col-title">Acquire Legend</h3><p class="t-body">Team, technology, background IP and pipeline. <span class="tk">Terms</span></p></div>
+      <div data-a="up" style="--d:.4s"><span class="n-tag" style="color:#fff">02</span><h3 class="col-title">Open the stack</h3><p class="t-body">Release all five layers, tuned for NVIDIA hardware.</p></div>
+      <div data-a="up" style="--d:.5s"><span class="n-tag" style="color:#fff">03</span><h3 class="col-title">Equip the primes</h3><p class="t-body">Sell the infrastructure to the teams building across the $8B.</p></div>
+      <div data-a="up" style="--d:.6s"><span class="n-tag" style="color:#fff">04</span><h3 class="col-title">Use NVIDIA’s federal reach</h3><p class="t-body">NVIDIA leads go-to-market; Legend’s team keeps building.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 28 · CLOSE -->
+<section class="slide l-chapter l-close" data-title="Close" data-nofoot>
+  <div class="frame">
+    <div class="folder on-image" data-a="rise">
+      <div class="folder__bg"><img src="assets/img/earth.jpg" alt="" style="object-position:50% 30%"></div>
+      <div class="top"><span class="mono">Legend × NVIDIA</span><span class="mono">Confidential</span></div>
+      <p class="big words" style="--d:.4s">Every answer about Earth, running on NVIDIA.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<script src="js/deck.js" defer></script>
+<script src="js/calc.js" defer></script>
+</body>
+</html>
