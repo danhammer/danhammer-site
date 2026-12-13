@@ -6,15 +6,22 @@
    Open sourcing cuts the delivered cost per query by `cut`:  p1 = 1 - cut.
 
    GPU dollars    = spend × (GPU share of delivery cost)
+   GPU hours      = GPU dollars ÷ (blended $ per GPU-hour)      all vendors
    NVIDIA dollars = GPU dollars × (NVIDIA share of GPU hours)
-   GPU hours      = NVIDIA dollars ÷ (blended $ per GPU-hour)
+
+   Over the 4-year horizon GPU-hours grow at `gv` a year and the price per
+   GPU-hour changes by `gp` a year, so dollars compound at (1+gv)(1+gp) - 1.
+
+   Defaults follow gov-imagery-gpu-spend-estimate.md: $2.2B program spend x 15%
+   compute = $330M a year, about 82M GPU-hours at $4 (estimate: $150M-$1B,
+   50-150M hours, central $400M and 100M hours).
 
    ε > 1 is Jevons: total spend rises as the price per query falls.            */
 (() => {
   const root = document.getElementById('calc');
   if (!root) return;
   const $ = (id) => root.querySelector('#' + id);
-  const ids = ['spend', 'eps', 'cut', 'g0', 'g1', 'n0', 'n1', 'rate'];
+  const ids = ['spend', 'eps', 'cut', 'g0', 'g1', 'n0', 'n1', 'rate', 'gv', 'gp'];
   const inputs = Object.fromEntries(ids.map((id) => [id, $('c-' + id)]));
   const defaults = Object.fromEntries(ids.map((id) => [id, inputs[id].value]));
 
@@ -25,6 +32,8 @@
     g0: (v) => `${Math.round(v)}%`, g1: (v) => `${Math.round(v)}%`,
     n0: (v) => `${Math.round(v)}%`, n1: (v) => `${Math.round(v)}%`,
     rate: (v) => `$${v.toFixed(2)}`,
+    gv: (v) => `+${Math.round(v)}% / yr`,
+    gp: (v) => `${v < 0 ? '−' : ''}${Math.abs(Math.round(v))}% / yr`,
   };
   const hours = (h) => h >= 1e9 ? `${(h / 1e9).toFixed(2)}<small>B hrs</small>` : `${Math.round(h / 1e6)}<small>M hrs</small>`;
   const dollars = (d) => d >= 1e9 ? `$${(d / 1e9).toFixed(2)}B` : `$${Math.round(d / 1e6)}M`;
@@ -37,13 +46,19 @@
     const p1 = Math.max(0.01, 1 - v.cut / 100);
     const qx = Math.pow(p1, -v.eps);             // queries, open source ÷ status quo
     const S1 = S0 * p1 * qx;                     // = S0 · p1^(1-ε)
-    const nv0 = S0 * (v.g0 / 100) * (v.n0 / 100);
-    const nv1 = S1 * (v.g1 / 100) * (v.n1 / 100);
-    const h0 = nv0 / v.rate, h1 = nv1 / v.rate;
+    const gpu0 = S0 * (v.g0 / 100), gpu1 = S1 * (v.g1 / 100);
+    const nv0 = gpu0 * (v.n0 / 100), nv1 = gpu1 * (v.n1 / 100);
+    const h0 = gpu0 / v.rate, h1 = gpu1 / v.rate;
+    // Four years of compounding: hours grow at gv, price per hour moves by gp.
+    const hg = 1 + v.gv / 100, dg = hg * (1 + v.gp / 100);
+    let cum = 0;
+    for (let t = 0; t < 4; t++) cum += Math.pow(dg, t);
+    const inc4 = (nv1 - nv0) * cum;
+    const h1y4 = h1 * Math.pow(hg, 3);
     // Elasticity at which the two scenarios generate the same NVIDIA dollars.
     const k = (v.g1 * v.n1) / Math.max(1e-9, v.g0 * v.n0);
     const be = p1 < 1 ? 1 + Math.log(k) / Math.log(p1) : NaN;
-    return { S0, S1, p1, qx, nv0, nv1, h0, h1, be };
+    return { S0, S1, p1, qx, nv0, nv1, h0, h1, be, inc4, h1y4 };
   };
 
   /* ----- Demand curve ----- */
@@ -101,9 +116,9 @@
     const m = model(v);
     $('k-h0').innerHTML = hours(m.h0);
     $('k-h1').innerHTML = hours(m.h1);
-    $('k-x').textContent = mult(m.h1 / Math.max(1, m.h0));
-    $('k-rev').textContent = `${dollars(m.nv0)} → ${dollars(m.nv1)} NVIDIA GPU revenue / yr`;
-    $('k-inc').textContent = `${dollars(Math.max(0, m.nv1 - m.nv0) * 4)} incremental over 4 years`;
+    $('k-x').textContent = mult(m.nv1 / Math.max(1, m.nv0));
+    $('k-rev').innerHTML = `${dollars(m.nv0)} → ${dollars(m.nv1)} NVIDIA GPU revenue in year 1. Open-source GPU hours reach ${hours(m.h1y4).replace(/<[^>]+>/g, '')} by year 4.`;
+    $('k-inc').textContent = `${m.inc4 >= 0 ? '' : '−'}${dollars(Math.abs(m.inc4))} incremental NVIDIA revenue over 4 years`;
     const top = Math.max(m.S0, m.S1);
     const bar = (id, val, label) => { $(id).style.width = `${(val / top) * 82}%`; $(id + 'v').textContent = label; };
     bar('b-s0', m.S0, dollars(m.S0));

@@ -403,6 +403,40 @@ table.tr td:last-child { color: #fff; }
 .l-close .big { position: absolute; left: 70px; right: 70px; bottom: 80px; font-size: 168px; line-height: .88; letter-spacing: -.05em; color: #fff; font-weight: 400; }
 .l-close .top { position: absolute; left: 70px; right: 70px; top: 120px; display: flex; justify-content: space-between; color: #fff; }
 
+
+/* Today's GPU spend (evidence slide) */
+.evid { position: absolute; left: var(--px); right: var(--px); top: 640px; display: grid; grid-template-columns: 1fr 1.15fr; gap: 70px; }
+.evid-h { color: var(--blue); margin-bottom: 20px; }
+.buy { display: flex; height: 52px; border-radius: 12px; overflow: hidden; }
+.buy span { display: flex; align-items: center; padding: 0 16px; font-family: var(--mono); font-size: 17px; color: #fff; }
+.buy span:nth-child(1), .buy-key li:nth-child(1) i { background: var(--blue); }
+.buy span:nth-child(2), .buy-key li:nth-child(2) i { background: var(--sky); }
+.buy span:nth-child(3), .buy-key li:nth-child(3) i { background: var(--violet); }
+.buy span:nth-child(2) { color: var(--ink); }
+.buy-key { margin-top: 18px; display: grid; gap: 8px; }
+.buy-key li { display: grid; grid-template-columns: 14px 1fr; gap: 14px; align-items: baseline; font-size: 17px; line-height: 1.4; color: var(--body); }
+.buy-key i { width: 14px; height: 14px; border-radius: 3px; transform: translateY(2px); }
+.buy-key b { color: var(--ink); font-weight: 600; }
+.ranges { display: grid; gap: 14px; padding-top: 30px; }
+.rg { display: grid; grid-template-columns: 330px 1fr; gap: 24px; align-items: center; }
+.rg .n { font-size: 19px; line-height: 1.2; }
+.rg .n small { display: block; font-size: 14px; color: var(--ink-soft); margin-top: 4px; line-height: 1.35; }
+.rg .trk { position: relative; height: 30px; border-left: 1px solid var(--line-strong); }
+.rg .trk i { position: absolute; top: 4px; bottom: 4px; left: calc(var(--lo) * 100%); width: calc((var(--hi) - var(--lo)) * 100%); background: var(--blue); border-radius: 6px; opacity: .85; transform-origin: left; transform: scaleX(0); transition: transform 1.4s var(--out); transition-delay: var(--d, 0s); }
+.slide.is-in .rg .trk i { transform: scaleX(1); }
+.rg:nth-child(2) .trk i { background: var(--sky); opacity: 1; }
+.rg.axis .trk { border-left: 0; border-top: 1px solid var(--line-strong); height: 24px; }
+.rg.axis b { position: absolute; top: 6px; left: calc(var(--x) * 100%); transform: translateX(-50%); font-family: var(--mono); font-weight: 400; font-size: 13px; color: var(--ink-soft); }
+.rg.axis b:first-child { transform: none; } .rg.axis b:nth-child(5) { transform: translateX(-100%); }
+.rg.axis em { position: absolute; bottom: calc(100% + 4px); left: calc(var(--x) * 100%); height: 150px; border-left: 1.5px dashed var(--ink); font-style: normal; }
+.rg.axis em::after { content: "$400M central"; position: absolute; top: -22px; left: 8px; white-space: nowrap; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; font-weight: 400; color: var(--ink); }
+.rg.axis em { font-size: 0; }
+.anchors { position: absolute; left: var(--px); right: var(--px); top: 925px; font-size: 15px; line-height: 1.45; color: var(--body); padding-top: 14px; border-top: 1px solid var(--line); }
+.anchors b { color: var(--ink); font-weight: 600; }
+body.is-overview .rg .trk i { transform: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .rg .trk i { transform: none !important; } }
+@media print { .rg .trk i { transform: none !important; } }
+
 /* ==========================================================================
    Progress, overview, print
    ========================================================================== */
