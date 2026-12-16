@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ode investment</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preload" href="assets/RaptorText700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/RaptorText.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/deck.css">
+</head>
+<body>
+<main class="deck" id="deck">
+<header class="top">
+  <a href="#1" class="logo"><svg role="img" aria-label="Ode" class="svg-ode"  viewBox="0 0 303 124" xmlns="http://www.w3.org/2000/svg"><path d="M50.644 123.684C22.72 123.684 0 100.964 0 73.04s22.72-50.644 50.644-50.644 50.645 22.72 50.645 50.644-22.72 50.644-50.645 50.644zm0-78.756c-15.497 0-28.102 12.605-28.102 28.103 0 15.497 12.605 28.102 28.102 28.102 15.498 0 28.103-12.605 28.103-28.102 0-15.498-12.605-28.103-28.103-28.103z" /><path fill-rule="evenodd" clip-rule="evenodd" d="M179.435 31.122a50.488 50.488 0 00-28.366-8.681c-27.999 0-50.78 22.781-50.78 50.78 0 27.998 22.781 50.779 50.78 50.779 27.998 0 50.779-22.781 50.779-50.78 0-.868-.022-1.73-.065-2.588V.49h-22.348v30.631zm-56.544 42.089c0-15.539 12.639-28.177 28.178-28.177 15.539 0 28.177 12.638 28.177 28.177s-12.638 28.177-28.177 28.177-28.178-12.638-28.178-28.177z" /><path fill-rule="evenodd" clip-rule="evenodd" d="M251.638 101.398c8.297 0 15.765-3.607 20.926-9.333h26.199C291.257 110.759 272.968 124 251.628 124c-27.998 0-50.779-22.781-50.779-50.78 0-27.998 22.781-50.78 50.779-50.78 27.999 0 50.78 22.782 50.78 50.78 0 3.636-.386 7.186-1.121 10.605h-75.756c4.197 10.297 14.317 17.573 26.107 17.573zm-26.794-36.907c3.682-11.279 14.3-19.448 26.794-19.448 12.493 0 23.111 8.17 26.794 19.447h-53.588z" /></svg></a>
+  <nav id="nav"><i class="ind"></i><a href="#1">Intro</a><a href="#2">Business</a><a href="#3">Deal</a><a href="#4">Growth</a></nav>
+  <span class="conf">Internal and confidential</span>
+</header>
+
+<!-- 1 · INTRO -->
+<section class="slide s-intro" aria-label="Intro">
+  <h1 class="huge"><span class="ln"><b>a private equity</b></span><span class="ln"><b>option for ode</b></span></h1>
+  <figure class="pic"><img src="assets/hero.jpg" alt=""></figure>
+  <div class="lead"><i class="vr"></i><div>
+    <p class="say" data-a>Ode turns fractured real-world data into information people can trust, and designs the interfaces that let them use it.</p>
+    <p class="note" data-a style="--d:.9s">For Dan and Steve. December 16, 2026.</p></div></div>
+</section>
+
+<!-- 2 · BUSINESS -->
+<section class="slide s-biz" aria-label="Business">
+  <div class="head"><h2 class="big"><span class="ln"><b>the business</b></span></h2>
+    <div class="aside"><i class="vr"></i><p data-a>Billings grew <span data-v="growth26"></span> in 2026. A buyer will look hardest at how much of that is profit, and how much is AWS.</p></div></div>
+  <div class="tile chart" data-t><h3>Billings</h3><div id="c-billings"></div></div>
+  <div class="tile dark" data-t style="--d:.1s"><h3>2026 EBITDA</h3><strong data-v="ebitda26"></strong><p><span data-v="mBill"></span> of billings, but <span data-v="mRev"></span> of recognized revenue. At Ode’s usual <span data-v="mHist"></span> margin on recognized revenue it would be <span data-v="ebitdaAlt"></span>.</p></div>
+  <div class="tile" data-t style="--d:.2s"><h3>AWS-funded billings</h3><strong data-v="awsShare"></strong><i class="bar"><b id="awsbar"></b></i><p>About <span data-v="aws"></span> of 2026 billings came through AWS-funded programs.</p></div>
+  <div class="tile" data-t style="--d:.3s"><h3>Cash</h3><strong data-v="cash"></strong><p>Less than the <span data-v="deferred"></span> of AWS revenue deferred into 2027. A buyer may count that as work owed.</p></div>
+  <div class="tile" data-t style="--d:.4s"><h3>Team</h3><strong data-v="people"></strong><p>Senior people, including freelancers. No junior roles. About <span data-v="perHead"></span> in recognized revenue each.</p></div>
+</section>
+
+<!-- 3 · DEAL CALCULATOR -->
+<section class="slide s-deal" aria-label="Deal calculator">
+  <div class="tile inputs" data-t>
+    <h3>Price</h3>
+    <div class="ctl"><label for="n-price">Buyer pays</label><span class="num"><i>$</i><input type="number" id="n-price" data-k="price" min="1" max="30" step="0.1"><i>m</i></span><input type="range" data-k="price" min="1" max="30" step="0.1" aria-label="Buyer pays"></div><div class="ctl"><label for="n-stake">For a stake of</label><span class="num"><input type="number" id="n-stake" data-k="stake" min="10" max="100" step="1"><i>%</i></span><input type="range" data-k="stake" min="10" max="100" step="1" aria-label="For a stake of"></div>
+    <h3>Buyer’s case</h3>
+    <div class="ctl"><label for="n-ebitda">2026 EBITDA</label><span class="num"><i>$</i><input type="number" id="n-ebitda" data-k="ebitda" min="0.5" max="4" step="0.05"><i>m</i></span><input type="range" data-k="ebitda" min="0.5" max="4" step="0.05" aria-label="2026 EBITDA"></div><div class="ctl"><label for="n-growth">EBITDA growth a year</label><span class="num"><input type="number" id="n-growth" data-k="growth" min="-20" max="60" step="1"><i>%</i></span><input type="range" data-k="growth" min="-20" max="60" step="1" aria-label="EBITDA growth a year"></div><div class="ctl"><label for="n-rate">Discount rate</label><span class="num"><input type="number" id="n-rate" data-k="rate" min="5" max="50" step="1"><i>%</i></span><input type="range" data-k="rate" min="5" max="50" step="1" aria-label="Discount rate"></div><div class="ctl"><label for="n-multiple">Exit multiple of EBITDA</label><span class="num"><input type="number" id="n-multiple" data-k="multiple" min="1" max="15" step="0.5"><i>x</i></span><input type="range" data-k="multiple" min="1" max="15" step="0.5" aria-label="Exit multiple of EBITDA"></div><div class="ctl"><label for="n-exit">Exit year</label><span class="num"><input type="number" id="n-exit" data-k="exit" min="2027" max="2036" step="1"></span><input type="range" data-k="exit" min="2027" max="2036" step="1" aria-label="Exit year"></div>
+    <h3>Founders’ costs</h3>
+    <div class="ctl"><label for="n-fees">Deal fees</label><span class="num"><input type="number" id="n-fees" data-k="fees" min="0" max="15" step="0.5"><i>%</i></span><input type="range" data-k="fees" min="0" max="15" step="0.5" aria-label="Deal fees"></div><div class="ctl"><label for="n-bonus">Team bonus pool</label><span class="num"><input type="number" id="n-bonus" data-k="bonus" min="0" max="40" step="1"><i>%</i></span><input type="range" data-k="bonus" min="0" max="40" step="1" aria-label="Team bonus pool"></div><div class="ctl"><label for="n-tax">Tax on the gain</label><span class="num"><input type="number" id="n-tax" data-k="tax" min="0" max="50" step="1"><i>%</i></span><input type="range" data-k="tax" min="0" max="50" step="1" aria-label="Tax on the gain"></div><div class="ctl"><label for="n-share">Share per founder</label><span class="num"><input type="number" id="n-share" data-k="share" min="5" max="100" step="1"><i>%</i></span><input type="range" data-k="share" min="5" max="100" step="1" aria-label="Share per founder"></div>
+    <button class="btn" id="reset" type="button"><i></i>Reset</button>
+  </div>
+  <div class="tile dark out-f" data-t style="--d:.12s">
+    <h3>Each founder takes home</h3>
+    <strong class="xl" id="o-each"></strong>
+    <div id="c-fall"></div>
+    <p class="kept" id="o-kept"></p>
+    <div class="goal"><label for="n-target">To take home</label><span class="num"><i>$</i><input type="number" id="n-target" data-k="target" min="0" max="30" step="0.1"><i>m</i></span><span>each, the price must be <b id="o-need"></b></span><button class="btn inv" id="use" type="button"><i></i>Use this price</button></div>
+  </div>
+  <div class="tile out-b" data-t style="--d:.24s">
+    <h3>The buyer’s return</h3>
+    <p class="verdict" id="o-verdict" aria-live="polite"></p>
+    <dl>
+      <div><dt>NPV</dt><dd id="o-npv"></dd></div><div><dt>IRR</dt><dd id="o-irr"></dd></div><div><dt>Money back</dt><dd id="o-moic"></dd></div>
+      <div><dt>Ode valued at</dt><dd id="o-val"></dd></div><div><dt>EBITDA multiple</dt><dd id="o-mult"></dd></div><div><dt>Revenue multiple</dt><dd id="o-rev"></dd></div>
+    </dl>
+    <h4>Value recovered, in today’s dollars</h4>
+    <div id="c-pv"></div>
+    <p class="be" id="o-be"></p>
+    <p class="assume">Assumes no debt, and that the whole price goes to the founders. Only the EBITDA starting value is Ode’s; the rest are placeholders.</p>
+  </div>
+</section>
+
+<!-- 4 · GROWTH -->
+<section class="slide s-grow" aria-label="Growth needed">
+  <div class="head"><h2 class="big"><span class="ln"><b>growth needed</b></span></h2>
+    <div class="aside"><i class="vr"></i><p data-a id="o-grow"></p></div></div>
+  <div class="tile grid" data-t><h3>EBITDA growth a year for the buyer to break even</h3><div id="c-grid"></div></div>
+  <div class="tile path" data-t style="--d:.12s"><h3>EBITDA at that growth</h3><div id="c-path"></div></div>
+  <div class="tile dark check" data-t style="--d:.24s"><h3>Settle before talking to buyers</h3><ol>
+    <li><b>EBITDA</b>Billings or recognized revenue?</li>
+    <li><b>2027 sales</b>CDP phase 2 ($1.5m) and Compendium ($1.0m): both signed?</li>
+    <li><b>Tax</b>Is Ode taxed as a partnership, with no S-corp election?</li>
+    <li><b>The name</b>Where does the “Ode with Anthropic” dispute stand?</li></ol></div>
+</section>
+</main>
+<script src="js/data.js"></script><script src="js/model.js"></script><script src="js/app.js"></script>
+</body>
+</html>
