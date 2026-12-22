@@ -13,3 +13,7 @@ r/presentations/planetary-intelligence/css/site.css
 r/presentations/planetary-intelligence/js/site.js
 # host-institution logos, only used by the parked consortium slide
 r/presentations/planetary-intelligence/assets/img/logos/
+
+# EO market master draft: local only, never published. Public versions are drawn from it into
+# r/presentations/eo-market/ (and its subfolders).
+r/presentations/master-draft/

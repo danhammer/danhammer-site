@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The market for Earth observation analytics</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preload" href="assets/fonts/roobert-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/roobert-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/roobert-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/deck.css">
+</head>
+<body>
+<div class="viewport">
+<main class="deck" id="deck" aria-roledescription="slide deck" aria-label="The market for Earth observation analytics">
+
+<!-- 1 · TITLE -->
+<section class="slide l-title" data-title="Title" data-nofoot>
+  <div class="frame">
+    <span class="mono date" data-a="fade">December 2026</span>
+    <span class="mono conf" data-a="fade">Draft · Confidential</span>
+    <div class="title">
+      <h1 class="t-title words">The market for Earth observation analytics</h1>
+      <p class="t-lede subtitle" data-a="up" style="--d:.55s">Starting with the public sector: what the US government spends on compute to analyze imagery today, and how that changes as analytics get cheaper.</p>
+    </div>
+    <div class="terrain" aria-hidden="true"><img src="assets/img/terrain.jpg" alt=""></div>
+    <div class="for mono" data-a="fade" style="--d:.9s"><span class="brand"><i></i>LEGEND</span></div>
+    <span class="mono hint" data-a="fade" style="--d:1.2s">→ to advance · O for overview</span>
+  </div>
+</section>
+
+<!-- 2 · A TANGIBLE EXAMPLE -->
+<section class="slide l-cols" data-title="A tangible example">
+  <div class="frame">
+    <span class="label">Public sector · A tangible example</span>
+    <div class="head"><h2 class="t-h words">The US public sector stands in <b>for the whole market</b></h2></div>
+    <div class="grid cols cols-3 ruled te-cols">
+      <div data-a="up" style="--d:.25s"><span class="n-tag">01</span><h3 class="col-title">The largest buyer</h3><p class="t-body">By far the largest buyer of EO analytics in the world.</p></div>
+      <div data-a="up" style="--d:.35s"><span class="n-tag">02</span><h3 class="col-title">We have the data</h3><p class="t-body">Its spend is on the record, and we have worked with its agencies directly.</p></div>
+      <div data-a="up" style="--d:.45s"><span class="n-tag">03</span><h3 class="col-title">Not a monopsonist</h3><p class="t-body">Many agencies and missions buy separately, so it behaves like a semi-diffuse market.</p></div>
+    </div>
+    <p class="te-note" data-a="up" style="--d:.6s">It has quirks as a buyer, procurement cycles among them, but it is a useful stand-in for the larger market.</p>
+  </div>
+</section>
+
+<!-- 3 · DEMAND FOR EO ANALYTICS -->
+<section class="slide" data-title="Demand for EO analytics">
+  <div class="frame">
+    <span class="label">Public sector · Demand for EO analytics</span>
+    <div class="calc" id="dcalc">
+      <div class="controls" data-a="up" style="--d:.15s">
+        <h2 class="h">How much analytics the government buys, <b class="blue" style="font-weight:400">and at what price</b></h2>
+        <p class="scope"><b>After the pixels.</b> This is demand for analysis of imagery already acquired. Demand for the pixels themselves is separate and complementary, and not shown here.</p>
+        <div class="ctl"><label for="d-spend">Demand curve position <output id="do-spend"></output></label><small>Federal spend on EO analytics today: $3.2B bought from vendors + $2.1B of government analysts. Range $4.3–6.9B.</small><input type="range" id="d-spend" min="1" max="12" step="0.1" value="5.3"></div>
+        <div class="ctl"><label for="d-eps">Elasticity of demand, ε <output id="do-eps"></output></label><small>% change in the quantity of analytics for a 1% change in price. Above 1, spend grows as the price falls.</small><input type="range" id="d-eps" min="0.3" max="3" step="0.05" value="1.4"></div>
+        <div class="ctl"><label for="d-cut">Fall in the price of analytics <output id="do-cut"></output></label><small>Per unit delivered. Set by the cost of supply (slide 5).</small><input type="range" id="d-cut" min="0" max="95" step="1" value="70"></div>
+        <div class="ctl"><label for="d-grow">Demand growth <output id="do-grow"></output></label><small>The curve shifting out: more sensors, more missions, more users.</small><input type="range" id="d-grow" min="0" max="40" step="1" value="10"></div>
+        <button class="reset" id="d-reset" type="button">Reset to defaults</button>
+      </div>
+      <div class="out" data-a="up" style="--d:.3s">
+        <div class="kpis">
+          <div class="kpi"><span class="k">Analytics bought</span><div class="v" id="dk-q"></div><span class="sub">today’s volume, at the lower price</span></div>
+          <div class="kpi is-blue"><span class="k">Government spend</span><div class="v" id="dk-s"></div><span class="sub">a year, at the lower price</span></div>
+          <div class="kpi"><span class="k">Added benefit to the government</span><div class="v" id="dk-v"></div><span class="sub">a year, as consumer surplus</span></div>
+        </div>
+        <div class="cbars">
+          <div class="cbar"><span class="n">Spend<small>Today</small></span><span class="t"><i class="f" id="db-0"></i><span class="vv" id="db-0v"></span></span></div>
+          <div class="cbar os"><span class="n">Spend<small>At the lower price</small></span><span class="t"><i class="f" id="db-1"></i><span class="vv" id="db-1v"></span></span></div>
+          <div class="cbar os"><span class="n">Spend<small>Year 4, with demand growth</small></span><span class="t"><i class="f" id="db-4"></i><span class="vv" id="db-4v"></span></span></div>
+        </div>
+        <div class="curve">
+          <svg id="d-svg" role="img" aria-label="Demand curve for Earth observation analytics today and shifted out by year 4, with today’s and the lower price"></svg>
+          <div class="notes">
+            <p><b>Quantity:</b> <span id="dn-q"></span> today’s volume, moving down the demand curve.</p>
+            <p><b>Spend:</b> <span id="dn-s"></span>. The shaded areas are price × quantity.</p>
+            <p class="be" id="dn-j"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="d-method"><b>A note on method.</b> The magnitudes reflect current demand: what the US government spends on EO analytics today. The shape of the curve is indicative. It draws on our own work with the NGA, the Air Force, USDA and other agencies, and more importantly it reflects the broader market. The US government is an unusual buyer, close to a single one, but it is the dominant force in this market today. We use those market interactions to chart the full curve, which later slides test under different cost conditions.</p>
+  </div>
+</section>
+
+<!-- 4 · TODAY’S GPU SPEND -->
+<section class="slide l-cols" data-title="Today’s GPU spend">
+  <div class="frame">
+    <span class="label">Public sector · Today’s GPU spend</span>
+    <div class="head"><h2 class="t-h words" style="max-width:1640px">We estimate the US government spends <b>about $320M a year on GPUs</b> to process satellite and aerial imagery</h2></div>
+    <div class="grid cols cols-4 ruled" style="top:350px">
+      <div class="stat" data-a="up" style="--d:.2s"><span class="mono stat-lab">GPU compute spend</span><div class="stat-num sm">$<span data-count="320">320</span>M</div><p class="t-small">a year, FY2026 run rate. About 6% of the $5.3B spent on EO analytics. Range $120–800M.</p></div>
+      <div class="stat" data-a="up" style="--d:.28s"><span class="mono stat-lab">GPU-hours</span><div class="stat-num sm"><span data-count="80">80</span>M</div><p class="t-small">a year, at about $4 per GPU-hour. Range 40–120M.</p></div>
+      <div class="stat" data-a="up" style="--d:.36s"><span class="mono stat-lab">Equivalent fleet</span><div class="stat-num sm"><span data-count="9100">9,100</span></div><p class="t-small">GPUs running around the clock (GPU-hours ÷ 8,760).</p></div>
+      <div class="stat" data-a="up" style="--d:.44s"><span class="mono stat-lab">Defense &amp; intelligence</span><div class="stat-num sm"><span data-count="95">95</span>%</div><p class="t-small">of the total. Civil agencies spend about $15M.</p></div>
+    </div>
+    <div class="evid">
+      <div data-a="up" style="--d:.5s">
+        <h3 class="mono evid-h">How it is bought</h3>
+        <div class="buy grow" style="--d:.7s"><span style="flex:50">50%</span><span style="flex:30">30%</span><span style="flex:20">20%</span></div>
+        <ul class="buy-key">
+          <li><i></i><span><b>Embedded in services.</b> The vendor runs the compute inside an analytics contract, as with NGA’s Luno.</span></li>
+          <li><i></i><span><b>Government-owned.</b> Agency and on-premises clusters.</span></li>
+          <li><i></i><span><b>Metered cloud.</b> GPU hours billed directly, through JWCC or C2E.</span></li>
+        </ul>
+      </div>
+      <div data-a="up" style="--d:.6s">
+        <h3 class="mono evid-h">Two methods, one range</h3>
+        <div class="ranges">
+          <div class="rg"><span class="n">Share of program spend<small>$1.5–3B in imagery-AI programs × 10–20% compute</small></span><span class="trk"><i style="--lo:.15;--hi:.6;--d:.8s"></i></span></div>
+          <div class="rg"><span class="n">Workload<small>55–80M GPU-hours (imagery inference × 3 for training and idle) at $3–8</small></span><span class="trk"><i style="--lo:.17;--hi:.64;--d:.95s"></i></span></div>
+          <div class="rg axis"><span></span><span class="trk"><b style="--x:0">$0</b><b style="--x:.25">$250M</b><b style="--x:.5">$500M</b><b style="--x:.75">$750M</b><b style="--x:1">$1B</b><em style="--x:.32">$320M central</em></span></div>
+        </div>
+      </div>
+    </div>
+    <p class="anchors" data-a="fade" style="--d:1.1s"><b>Public anchors.</b> NGA Luno A + B: $500M ceiling over five years, about $100M a year of analytics with compute built in · Federal AI contract obligations: $675M (2024) to $7.2B (2026) · JWCC: $1.24B obligated across all DoD cloud workloads · FY2027 request: $29.5B for DoD-owned GPU capacity. <span class="muted">No published figure exists, and NGA and NRO budgets are classified, so this is an order-of-magnitude estimate. Sources: NGA, IBM Center for the Business of Government, Brookings, MeriTalk, DefenseScoop.</span></p>
+  </div>
+</section>
+
+<!-- 5 · LONG-RUN SUPPLY -->
+<section class="slide" data-title="Long-run supply of EO analytics">
+  <div class="frame">
+    <span class="label">Public sector · Long-run supply of EO analytics</span>
+    <div class="lr2">
+      <div class="lr-head" data-a="up" style="--d:.15s">
+        <h2 class="h">Two ways the market could develop: <b class="blue">services firms or GPU suppliers build the infrastructure</b></h2>
+      </div>
+      <div class="lr-row" data-a="up" style="--d:.3s">
+        <div class="lr-card s1">
+        <span class="mono">Scenario 1 · Services-led</span>
+        <p class="desc"><b>Professional services firms</b> (Accenture, for example) own the infrastructure. Skilled analysts do most of the work.</p>
+        <div class="lr-mix"><span class="lr-mixh">Share of variable cost</span><div class="ctl lr-mrow"><label>Human labor</label><input type="range" data-k="l1" data-s="1" data-part="l" min="0" max="100" step="1" value="65" aria-label="Scenario 1: Human labor, share of variable cost"><output data-k="l1"></output></div><div class="ctl lr-mrow"><label>GPU compute</label><input type="range" data-k="g1" data-s="1" data-part="g" min="0" max="100" step="1" value="22" aria-label="Scenario 1: GPU compute, share of variable cost"><output data-k="g1"></output></div><div class="ctl lr-mrow"><label>Model providers</label><input type="range" data-k="m1" data-s="1" data-part="m" min="0" max="100" step="1" value="3" aria-label="Scenario 1: Model providers, share of variable cost"><output data-k="m1"></output></div><div class="lr-other"><span>Other</span><i class="lr-bar"><b data-bar="l1"></b><b data-bar="g1"></b><b data-bar="m1"></b></i><output data-o="o1"></output></div></div>
+        <button class="lr-reset" type="button" data-s="1" title="Reset scenario 1 to defaults" aria-label="Reset scenario 1 to defaults"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 3.5v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <dl class="lr-stats"><div><dt>Fixed cost per firm</dt><dd data-o="f1"></dd></div><div><dt>Variable cost per unit</dt><dd data-o="v1"></dd></div><div><dt>Long-run price</dt><dd data-o="p1"></dd></div></dl>
+      </div>
+        <div class="lr-card s2">
+        <span class="mono">Scenario 2 · GPU-led</span>
+        <p class="desc"><b>GPU suppliers</b> (NVIDIA, for example) own the design and deployment of the infrastructure. Compute does most of the work.</p>
+        <div class="lr-mix"><span class="lr-mixh">Share of variable cost</span><div class="ctl lr-mrow"><label>Human labor</label><input type="range" data-k="l2" data-s="2" data-part="l" min="0" max="100" step="1" value="15" aria-label="Scenario 2: Human labor, share of variable cost"><output data-k="l2"></output></div><div class="ctl lr-mrow"><label>GPU compute</label><input type="range" data-k="g2" data-s="2" data-part="g" min="0" max="100" step="1" value="55" aria-label="Scenario 2: GPU compute, share of variable cost"><output data-k="g2"></output></div><div class="ctl lr-mrow"><label>Model providers</label><input type="range" data-k="m2" data-s="2" data-part="m" min="0" max="100" step="1" value="20" aria-label="Scenario 2: Model providers, share of variable cost"><output data-k="m2"></output></div><div class="lr-other"><span>Other</span><i class="lr-bar"><b data-bar="l2"></b><b data-bar="g2"></b><b data-bar="m2"></b></i><output data-o="o2"></output></div></div>
+        <button class="lr-reset" type="button" data-s="2" title="Reset scenario 2 to defaults" aria-label="Reset scenario 2 to defaults"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 3.5v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <dl class="lr-stats"><div><dt>Fixed cost per firm</dt><dd data-o="f2"></dd></div><div><dt>Variable cost per unit</dt><dd data-o="v2"></dd></div><div><dt>Long-run price</dt><dd data-o="p2"></dd></div></dl>
+      </div>
+        <div class="lr-card s3">
+          <span class="mono">The industry</span>
+          <p>Firms enter until each produces at its efficient scale, so long-run supply follows minimum average cost.</p>
+        </div>
+      </div>
+      <div class="graphs lr-graphs" data-a="up" style="--d:.45s">
+        <figure class="sgraph"><figcaption><span class="mono">Scenario 1 · The firm</span><span class="key"><i class="k-mc"></i>Marginal cost<i class="k-avc"></i>Average variable cost<i class="k-atc"></i>Average total cost</span></figcaption><svg class="lr-firm1" role="img" aria-label="Scenario 1 firm cost curves"></svg></figure>
+        <figure class="sgraph"><figcaption><span class="mono">Scenario 2 · The firm</span><span class="key"><i class="k-mc"></i>Marginal cost<i class="k-avc"></i>Average variable cost<i class="k-atc"></i>Average total cost</span></figcaption><svg class="lr-firm2" role="img" aria-label="Scenario 2 firm cost curves"></svg></figure>
+        <figure class="sgraph"><figcaption><span class="mono">The industry · Long-run supply</span><span class="key"><i class="k-s1"></i>Scenario 1 · Services-led<i class="k-sup"></i>Scenario 2 · GPU-led</span></figcaption><svg class="lr-ind" role="img" aria-label="Long-run industry supply under both scenarios"></svg></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · LONG-RUN SUPPLY -->
+<section class="slide" data-title="Long-run supply meets demand" data-build>
+  <div class="frame">
+    <span class="label">Public sector · Long-run supply of EO analytics</span>
+    <div class="lr2" data-demand>
+      <div class="lr-head" data-a="up" style="--d:.15s">
+        <h2 class="h">Two ways the market could develop: <b class="blue">services firms or GPU suppliers build the infrastructure</b></h2>
+      </div>
+      <div class="lr-row" data-a="up" style="--d:.3s">
+        <div class="lr-card s1">
+        <span class="mono">Scenario 1 · Services-led</span>
+        <p class="desc"><b>Professional services firms</b> (Accenture, for example) own the infrastructure. Skilled analysts do most of the work.</p>
+        <div class="lr-mix"><span class="lr-mixh">Share of variable cost</span><div class="ctl lr-mrow"><label>Human labor</label><input type="range" data-k="l1" data-s="1" data-part="l" min="0" max="100" step="1" value="65" aria-label="Scenario 1: Human labor, share of variable cost"><output data-k="l1"></output></div><div class="ctl lr-mrow"><label>GPU compute</label><input type="range" data-k="g1" data-s="1" data-part="g" min="0" max="100" step="1" value="22" aria-label="Scenario 1: GPU compute, share of variable cost"><output data-k="g1"></output></div><div class="ctl lr-mrow"><label>Model providers</label><input type="range" data-k="m1" data-s="1" data-part="m" min="0" max="100" step="1" value="3" aria-label="Scenario 1: Model providers, share of variable cost"><output data-k="m1"></output></div><div class="lr-other"><span>Other</span><i class="lr-bar"><b data-bar="l1"></b><b data-bar="g1"></b><b data-bar="m1"></b></i><output data-o="o1"></output></div></div>
+        <button class="lr-reset" type="button" data-s="1" title="Reset scenario 1 to defaults" aria-label="Reset scenario 1 to defaults"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 3.5v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <dl class="lr-stats"><div><dt>Fixed cost per firm</dt><dd data-o="f1"></dd></div><div><dt>Variable cost per unit</dt><dd data-o="v1"></dd></div><div><dt>Long-run price</dt><dd data-o="p1"></dd></div></dl>
+      </div>
+        <div class="lr-card s2">
+        <span class="mono">Scenario 2 · GPU-led</span>
+        <p class="desc"><b>GPU suppliers</b> (NVIDIA, for example) own the design and deployment of the infrastructure. Compute does most of the work.</p>
+        <div class="lr-mix"><span class="lr-mixh">Share of variable cost</span><div class="ctl lr-mrow"><label>Human labor</label><input type="range" data-k="l2" data-s="2" data-part="l" min="0" max="100" step="1" value="15" aria-label="Scenario 2: Human labor, share of variable cost"><output data-k="l2"></output></div><div class="ctl lr-mrow"><label>GPU compute</label><input type="range" data-k="g2" data-s="2" data-part="g" min="0" max="100" step="1" value="55" aria-label="Scenario 2: GPU compute, share of variable cost"><output data-k="g2"></output></div><div class="ctl lr-mrow"><label>Model providers</label><input type="range" data-k="m2" data-s="2" data-part="m" min="0" max="100" step="1" value="20" aria-label="Scenario 2: Model providers, share of variable cost"><output data-k="m2"></output></div><div class="lr-other"><span>Other</span><i class="lr-bar"><b data-bar="l2"></b><b data-bar="g2"></b><b data-bar="m2"></b></i><output data-o="o2"></output></div></div>
+        <button class="lr-reset" type="button" data-s="2" title="Reset scenario 2 to defaults" aria-label="Reset scenario 2 to defaults"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 3.5v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <dl class="lr-stats"><div><dt>Fixed cost per firm</dt><dd data-o="f2"></dd></div><div><dt>Variable cost per unit</dt><dd data-o="v2"></dd></div><div><dt>Long-run price</dt><dd data-o="p2"></dd></div></dl>
+      </div>
+        <div class="lr-card s3">
+          <span class="mono">The industry</span>
+          <p>Firms enter until each produces at its efficient scale, so long-run supply follows minimum average cost.</p>
+                    <table class="lr-eq build" style="--bd:.7s">
+            <thead><tr><th></th><th>Units (today = 1)</th><th>Price</th><th>Spend</th></tr></thead>
+            <tbody>
+              <tr class="s0"><th>Today</th><td><b data-o="q0"></b><small data-o="qx0"></small></td><td><b>1.00</b><small data-o="e0"></small></td><td><b data-o="sp0"></b></td></tr>
+              <tr class="s1"><th>Services-led</th><td><b data-o="q1"></b><small data-o="qx1"></small></td><td><b data-o="pp1"></b><small data-o="e1"></small></td><td><b data-o="sp1"></b></td></tr>
+              <tr class="s2"><th>GPU-led</th><td><b data-o="q2"></b><small data-o="qx2"></small></td><td><b data-o="pp2"></b><small data-o="e2"></small></td><td><b data-o="sp2"></b></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="graphs lr-graphs" data-a="up" style="--d:.45s">
+        <figure class="sgraph"><figcaption><span class="mono">Scenario 1 · The firm</span><span class="key"><i class="k-mc"></i>Marginal cost<i class="k-avc"></i>Average variable cost<i class="k-atc"></i>Average total cost</span></figcaption><svg class="lr-firm1" role="img" aria-label="Scenario 1 firm cost curves"></svg></figure>
+        <figure class="sgraph"><figcaption><span class="mono">Scenario 2 · The firm</span><span class="key"><i class="k-mc"></i>Marginal cost<i class="k-avc"></i>Average variable cost<i class="k-atc"></i>Average total cost</span></figcaption><svg class="lr-firm2" role="img" aria-label="Scenario 2 firm cost curves"></svg></figure>
+        <figure class="sgraph"><figcaption><span class="mono">The industry · Long-run supply</span><span class="key"><i class="k-s1"></i>Scenario 1 · Services-led<i class="k-sup"></i>Scenario 2 · GPU-led<span class="build" style="--bd:.1s"><i class="k-dem2"></i>Demand</span></span></figcaption><svg class="lr-ind" role="img" aria-label="Long-run industry supply under both scenarios, with the demand curve"></svg></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · WHERE THE SPEND GOES -->
+<section class="slide" data-title="Where the spend goes" data-build data-zoom=".lr-card.s3">
+  <div class="frame">
+    <span class="label">Public sector · Where the spend goes</span>
+    <div class="sp">
+      <div class="sp-bg zoom-target"></div>
+      <div class="sp-in">
+        <div class="sp-head build" style="--bd:.55s">
+          <span class="mono">The industry · Where supply meets demand</span>
+          <h2 class="h">GPU-led, the government gets <b class="blue"><span data-sp="hq"></span> today’s analytics for <span data-sp="hs"></span> today’s spend</b></h2>
+        </div>
+        <div class="sp-grid">
+          <div class="sp-th build" style="--bd:.7s"><span></span><span>Change from today <em>Output and spend, today = 1×</em></span><div class="sp-th-in"><em>Spend a year, by input</em><span>Human labor</span><span>GPU compute</span><span>Model providers</span><span>Fixed cost and other</span></div></div>
+          <div class="sp-tr s1 build" style="--bd:0.95s">
+            <div class="sp-sc"><b>Scenario 1</b><small>Services-led</small></div>
+            <div class="sp-vs">
+              <div class="sp-mb out"><span>Output</span><i class="build-bar" data-bar="q1" style="--bd:1.10s"></i><b data-sp="q1"></b></div>
+              <div class="sp-mb spend"><span>Spend</span><i class="build-bar" data-bar="s1" style="--bd:1.25s"></i><b data-sp="s1"></b></div>
+            </div>
+            <div class="sp-in-cell"><b data-a="hold" style="--d:1.30s"><span data-sp="l1"></span></b><small data-sp="l1p"></small></div><div class="sp-in-cell"><b data-a="hold" style="--d:1.40s"><span data-sp="g1"></span></b><small data-sp="g1p"></small></div><div class="sp-in-cell"><b data-a="hold" style="--d:1.50s"><span data-sp="m1"></span></b><small data-sp="m1p"></small></div><div class="sp-in-cell muted"><b data-a="hold" style="--d:1.60s"><span data-sp="f1"></span></b><small data-sp="f1p"></small></div>
+          </div>
+          <div class="sp-tr s2 build" style="--bd:1.15s">
+            <div class="sp-sc"><b>Scenario 2</b><small>GPU-led</small></div>
+            <div class="sp-vs">
+              <div class="sp-mb out"><span>Output</span><i class="build-bar" data-bar="q2" style="--bd:1.30s"></i><b data-sp="q2"></b></div>
+              <div class="sp-mb spend"><span>Spend</span><i class="build-bar" data-bar="s2" style="--bd:1.45s"></i><b data-sp="s2"></b></div>
+            </div>
+            <div class="sp-in-cell"><b data-a="hold" style="--d:1.50s"><span data-sp="l2"></span></b><small data-sp="l2p"></small></div><div class="sp-in-cell"><b data-a="hold" style="--d:1.60s"><span data-sp="g2"></span></b><small data-sp="g2p"></small></div><div class="sp-in-cell"><b data-a="hold" style="--d:1.70s"><span data-sp="m2"></span></b><small data-sp="m2p"></small></div><div class="sp-in-cell muted"><b data-a="hold" style="--d:1.80s"><span data-sp="f2"></span></b><small data-sp="f2p"></small></div>
+          </div>
+          <div class="sp-tr sd build" style="--bd:1.75s">
+            <div class="sp-sc"><b>Scenario 2 vs 1</b><small>GPU-led vs services-led</small></div>
+            <div class="sp-vsd"><span><b data-sp="dq"></b> the output</span><span><b data-sp="ds"></b> the spend</span></div>
+            <div class="sp-in-cell"><b data-sp="ld"></b><small data-sp="lx"></small></div><div class="sp-in-cell"><b data-sp="gd"></b><small data-sp="gx"></small></div><div class="sp-in-cell"><b data-sp="md"></b><small data-sp="mx"></small></div><div class="sp-in-cell muted"><b data-sp="fd"></b><small data-sp="fx"></small></div>
+          </div>
+        </div>
+        <p class="sp-note build" style="--bd:1.9s">Market-clearing price and quantity from slide 6; output is units of analytics, spend is price × output. Fixed cost is the models and infrastructure each firm builds; other is the unnamed share of variable cost.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · WHO OWNS THE INFRASTRUCTURE -->
+<section class="slide l-cols" data-title="Who owns the infrastructure">
+  <div class="frame">
+    <span class="label">Public sector · What decides the path</span>
+    <div class="head"><h2 class="t-h words t-break">Who owns the infrastructure decides <b>which future the government buys</b></h2></div>
+    <div class="grid cols cols-3 ruled own-cols">
+      <div data-a="up" style="--d:.25s"><span class="n-tag">01</span><h3 class="col-title">A small line item</h3><p class="t-body">Storage, indexing, embedding and serving cost little next to the analysis that runs on top of them.</p></div>
+      <div data-a="up" style="--d:.35s"><span class="n-tag">02</span><h3 class="col-title">The enabling force</h3><p class="t-body">The lower price and larger output in either scenario come from the infrastructure. Whoever designs it decides what is cheap: an analyst’s hour or a GPU query.</p></div>
+      <div data-a="up" style="--d:.45s"><span class="n-tag">03</span><h3 class="col-title">It sets how analytics are bought</h3><p class="t-body">Its design fixes the unit the government pays for, and so the shape of every contract that follows.</p></div>
+    </div>
+    <figure class="own-quote" data-a="up" style="--d:.55s">
+      <s>If you build it, they will come.</s>
+      <blockquote>“If you don’t build it, they cannot come.”</blockquote>
+      <figcaption>Jensen Huang, CEO of NVIDIA<span>On building CUDA, the software layer that let developers use NVIDIA’s GPUs</span></figcaption>
+    </figure>
+    <div class="own-lanes" data-a="up" style="--d:.6s">
+      <div class="own-lane s1"><b>Services firms own it</b><i></i><span>The unit of work is an expert’s time</span><i></i><span>Bought as labor hours, seats and task orders</span><i></i><em>Scenario 1 · supply slopes up</em></div>
+      <div class="own-lane s2"><b>GPU suppliers own it</b><i></i><span>The unit of work is a query</span><i></i><span>Bought as metered compute and APIs</span><i></i><em>Scenario 2 · supply slopes down</em></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · DESIGN DECISIONS -->
+<section class="slide l-cols" data-title="Design decisions">
+  <div class="frame">
+    <span class="label">Public sector · Design decisions</span>
+    <div class="head"><h2 class="t-h words t-break">Design choices made now <b>set which path becomes the substrate</b></h2></div>
+    <div class="emb">
+      <div class="emb-text">
+        <div class="emb-lead" data-a="up" style="--d:.25s">
+          <span class="mono">The design choice that matters most</span>
+          <h3>Treat the general-purpose embedding as a first-order data object</h3>
+          <p>Stored, indexed and served like any other data, rather than produced on demand by a model that needs an expert to run it. This is what lets supply become GPU-led.</p>
+        </div>
+        <p class="emb-ex"><b>Three examples</b> of what that means in practice, from a much longer list of design decisions behind it:</p>
+        <ol class="emb-feat">
+          <li data-a="up" style="--d:.4s"><h4>Embedding databases, not model libraries</h4><p>A database of Earth embeddings that anyone can query, instead of a library of models that still needs skilled service to run, maintain and check.</p></li>
+          <li data-a="up" style="--d:.5s"><h4>Every zoom level and date range, generated ahead of time</h4><p>Embeddings computed in advance across zoom levels and date ranges. The investment goes into inference once, so each later question is a lookup.</p></li>
+          <li data-a="up" style="--d:.6s"><h4>Indexed by meaningful places</h4><p>An index built to search semantic areal units, such as a field, a facility or a river corridor, rather than fixed tiles or arbitrary tokens.</p></li>
+        </ol>
+      </div>
+      <div class="tiling tiling-sm" data-a="up" style="--d:.5s">
+        <div class="tp">
+          <div class="tp-head"><h3>MajorTOM</h3><span class="tp-tag">Built for papers</span></div>
+          <div class="tp-panel"><svg class="tiles-svg tiles-mt" role="img" aria-label="MajorTOM grid: identical 10 km tiles on a fixed grid"></svg></div>
+          <span class="tp-stat-sm" data-stat="mt"></span>
+        </div>
+        <div class="tp">
+          <div class="tp-head"><h3>Strabo</h3><span class="tp-tag blue-tag">Built for agents</span></div>
+          <div class="tp-panel"><svg class="tiles-svg tiles-st" role="img" aria-label="Strabo tiling: tiles at several zoom levels, refined to fit each feature"></svg></div>
+          <span class="tp-stat-sm" data-stat="st"></span>
+        </div>
+        <p class="emb-cap">The same scene, indexed two ways. <b>MajorTOM</b> was designed to make academic evaluations easy to publish: fixed tiles, one label, one score. <b>Strabo</b> was designed for agentic, functional use, with tiles fitted to the place being asked about. Its precise performance is harder to prove to the standard a paper needs, but that is not the dimension it optimizes. The same holds for services-led against functional use: an expert-checked answer is easier to certify, one at a time, while functional use is built to be used.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+</main>
+</div>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<script src="js/deck.js" defer></script>
+<script src="js/demand.js" defer></script>
+<script src="js/longrun.js" defer></script>
+<script src="js/tiles.js" defer></script>
+</body>
+</html>
