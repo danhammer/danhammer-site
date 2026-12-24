@@ -33,7 +33,7 @@
     foot.className = 'foot';
     const conf = slide.hasAttribute('data-noconf') ? '' : '<span>Confidential</span>';
     const right = i === 0 ? '' : `<span class="pg">${conf}<b>${pad(i + 1)}</b></span>`;
-    foot.innerHTML = `<span class="brand"><i></i>PLANETARY INTELLIGENCE</span>${right}`;
+    foot.innerHTML = `<span class="brand"><svg viewBox="0 0 121 121" aria-hidden="true"><use href="#p-8"/></svg><span>Planetary<br>Intelligence</span></span>${right}`;
     $('.frame', slide).appendChild(foot);
   });
 
