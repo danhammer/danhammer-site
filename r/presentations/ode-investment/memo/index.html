@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ode CIM</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="preload" href="assets/RaptorText700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/RaptorText.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/deck.css">
+</head>
+<body>
+<!-- Figures come from js/data.js; {{key}} placeholders are filled by js/app.js. The name and logo come from js/brand.js. -->
+<main class="deck" id="deck">
+<header class="top">
+  <a href="#1" class="logo" id="logo"></a>
+  <!-- Section menu: built from each slide's aria-label, so new slides appear here automatically. -->
+  <nav id="nav"><button class="navbtn" id="navbtn" type="button" aria-expanded="false" aria-controls="menu"><span class="nn" id="nav-n"></span><span id="nav-t"></span><i class="chev"></i></button>
+    <ol class="menu" id="menu"></ol></nav>
+  <span class="conf">Confidential</span>
+</header>
+
+<!-- 1 · INTRO -->
+<section class="slide s-intro" aria-label="Intro">
+  <figure class="pic"><img src="assets/hero.jpg" alt=""></figure>
+  <div class="lead"><i class="vr"></i><div>
+    <p class="say" data-a>{{brand}} builds the product layer that makes complex data and AI usable for the organizations protecting people and the planet.</p>
+    <p class="note" data-a style="--d:.9s">Confidential information memorandum, {{legal}}.<br>Draft, December 19, 2026.</p></div></div>
+</section>
+
+<!-- 2 · SUMMARY -->
+<section class="slide s-sum" aria-label="Summary">
+  <div class="head"><h2 class="big"><span class="ln"><b>at a glance</b></span></h2>
+    <div class="aside"><i class="vr"></i><p data-a>A profitable, founder-led AI, data and design firm, founded in 2023. No outside capital and no debt. The founders are looking for a private equity partner to buy a majority stake.</p></div></div>
+  <div class="body">
+    <div class="tile stat" data-t><h3>2026 bookings</h3><strong>{{rev26}}</strong><p>A record year. Billings tracked at {{bill26}}.</p></div>
+    <div class="tile stat" data-t style="--d:.06s"><h3>EBITDA margin</h3><strong>{{margin}}</strong><p>Every year since 2024, including the 2025 downturn.</p></div>
+    <div class="tile stat" data-t style="--d:.12s"><h3>Cash</h3><strong>{{cash}}</strong><p>In the bank on {{cashDate}}. No debt. Committed 2027 projects alone will add to it.</p></div>
+    <div class="tile stat" data-t style="--d:.18s"><h3>2027 already secured</h3><strong>{{secured}}</strong><p>of Baseline revenue is contracted or deferred from 2026.</p></div>
+    <div class="tile stat" data-t style="--d:.24s"><h3>Repeat clients</h3><strong>{{repeatShare}}</strong><p>of revenue since 2023 came from the {{repeat}} clients who bought more than one project.</p></div>
+    <div class="tile stat" data-t style="--d:.3s"><h3>Client breadth</h3><strong>{{clientsSince}}</strong><p>client organizations across {{sectorCount}} sectors since 2023, and {{projectsSince}} projects.</p></div>
+    <div class="tile stat dark" data-t style="--d:.36s"><h3>The offer</h3><strong>{{stake}}</strong><p>{{cashClose}} at close, valuing all of {{brand}} at {{equity}}. The founders roll {{roll}} and stay on.</p></div>
+    <div class="tile stat dark" data-t style="--d:.42s"><h3>The plan</h3><strong>{{tgtEbitda}}</strong><p>EBITDA in 2031 at a {{tgtMargin}} margin, on about {{tgtRev}} of revenue. {{growth}} growth a year.</p></div>
+  </div>
+</section>
+
+<!-- 3 · HIGHLIGHTS -->
+<section class="slide s-hi" aria-label="Investment highlights">
+  <div class="head"><h2 class="big"><span class="ln"><b>highlights</b></span></h2>
+    <div class="aside"><i class="vr"></i><p data-a>Three capabilities rarely found in one firm, sold to institutions that are hard to win and slow to leave.</p></div></div>
+  <div class="body">
+    <div class="tile" data-t><span class="n">01</span><h3>AI for people and planet</h3><p>UI/UX for AI systems, Earth observation model work, and workflows that turn fragmented, unstructured datasets into structured data.</p></div>
+    <div class="tile" data-t style="--d:.05s"><span class="n">02</span><h3>Profitable and self-funded</h3><p>{{margin}} EBITDA margin in every year since 2024, including the 2025 downturn. No outside capital, no debt.</p></div>
+    <div class="tile" data-t style="--d:.1s"><span class="n">03</span><h3>Sticky, expanding clients</h3><p>{{repeat}} of {{named}} named clients bought again, for {{repeatShare}} of revenue. The median listed client grew to {{medGrowth}} its first project.</p></div>
+    <div class="tile" data-t style="--d:.15s"><span class="n">04</span><h3>Hard-to-win logos</h3><p>WWF, National Geographic, PBS, Jane Goodall Institute, IFC, Asian Development Bank, UN FAO, Carbon Mapper and Climate TRACE, all bought through slow, relationship-driven procurement.</p></div>
+    <div class="tile dark" data-t style="--d:.2s"><span class="n">05</span><h3>Owned IP</h3><p>Compendium, a suite of agentic AI solutions {{brand}} owns outright. It is being listed on AWS Marketplace.</p></div>
+    <div class="tile" data-t style="--d:.25s"><span class="n">06</span><h3>Diverse, trusted clients</h3><p>{{clientsSince}} organizations across {{sectorCount}} sectors: conservation, climate data, development finance, public media, humanitarian and commercial. No single sector or funder dominates.</p></div>
+    <div class="tile" data-t style="--d:.3s"><span class="n">07</span><h3>Award-winning craft</h3><p>{{awWebby}} Webby Awards and {{awPV}} People’s Voice awards, {{awAnthem}} Anthem Awards (including a Gold) and {{awAww}} Awwwards honors since 2024, for WWF, Clay, ORRAA and others.</p></div>
+    <div class="tile" data-t style="--d:.35s"><span class="n">08</span><h3>Talent advantage</h3><p>Mission-driven work attracts senior people from McKinsey, Huge, Google X, NASA, MIT and similar backgrounds.</p></div>
+    <div class="tile" data-t style="--d:.4s"><span class="n">09</span><h3>Ecosystem access</h3><p>AWS, LGND AI, Clay (Renaissance Philanthropy), WattTime/Climate TRACE and the Milken Institute open hyperscaler, philanthropic and public-sector budgets.</p></div>
+  </div>
+</section>
+
+<!-- 4 · RECORD -->
+<section class="slide s-rec" aria-label="Track record">
+  <div class="head"><h2 class="big"><span class="ln"><b>the record</b></span></h2>
+    <div class="aside"><i class="vr"></i><p data-a>Profitable every year. The margin held at {{margin}} through the 2025 dip, and 2026 billings beat the plan set in May by {{planBeat}}.</p></div></div>
+  <div class="body">
+    <div class="tile a" data-t><h3>Revenue and EBITDA</h3><div class="key"><span><i style="background:#c4c4c4"></i>Revenue</span><span><i class="ok"></i>EBITDA range</span></div><div class="box" id="c-rev"></div><p class="foot">{{pnlTbd}}</p></div>
+    <div class="tile b" data-t style="--d:.1s"><h3>Monthly billings</h3><div class="key" id="k-bill"></div><div class="box" id="c-bill"></div></div>
+    <div class="tile c" data-t style="--d:.2s"><h3>2026 billings against the plan set in May</h3><div class="box rows" id="c-plan"></div></div>
+    <div class="tile d dark stat" data-t style="--d:.3s"><h3>Balance sheet</h3><strong>{{cash}}</strong><p>Cash in the bank on {{cashDate}}, and committed 2027 projects alone will add to it. No debt and no outside capital, ever.</p></div>
+  </div>
+</section>
+
+<!-- 5 · COMPANY -->
+<section class="slide s-co" aria-label="Company and capabilities">
+  <div class="head"><h2 class="big"><span class="ln"><b>what {{brandL}} does</b></span></h2>
+    <div class="aside"><i class="vr"></i><p data-a>Teams embed with domain experts and stay through delivery. {{brand}} ships the interface, workflow and commercialization layer; specialist partners own deep modeling and infrastructure.</p></div></div>
+  <div class="body">
+    <div class="tile cap" data-t><h3>UI/UX for AI systems</h3><p>Interfaces that make AI outputs usable and trustworthy for non-technical audiences.</p><p class="ex">Clay benchmark scoreboard and madewithclay.org; Ocean Central platform</p></div>
+    <div class="tile cap" data-t style="--d:.06s"><h3>Earth observation and geospatial AI</h3><p>Applying geospatial foundation models with partners LGND and Clay.</p><p class="ex">Methane plume detection (Carbon Mapper); satellite stormwater mapping (TNC); canal mapping for Emrgy</p></div>
+    <div class="tile cap" data-t style="--d:.12s"><h3>Unstructured to structured data</h3><p>Workflows that clean, reconcile and enrich fragmented datasets.</p><p class="ex">Metadata enrichment for Climate TRACE and Carbon Mapper; climate-disclosure extraction with Arc</p></div>
+    <div class="tile cap dark" data-t style="--d:.18s"><h3>Compendium, owned platform</h3><p>Agentic AI solutions: version control, scale, collaborative review and reasoning-trace capture for AI data.</p><p class="ex">AWS Marketplace listing</p></div>
+    <div class="tile model" data-t style="--d:.24s"><h3>Business model</h3><ol class="pts">
+      <li><b>Embedded product partner</b>Design, build and operate AI and data products with domain experts.</li>
+      <li><b>Operate and expand</b>Shipped platforms convert into recurring maintenance and enhancement contracts.</li>
+      <li><b>Owned IP</b>Repeatable solutions are productized into Compendium, sold through AWS Marketplace.</li></ol>
+      <p class="foot">Typical contract: {{contractMonths}} months. Most clients start with one project and go on to three or four.</p></div>
+    <div class="tile mile" data-t style="--d:.3s"><h3>Milestones</h3><ol class="tl" id="c-mile"></ol><p class="foot"><span class="tbd">TBD: Dan to confirm or edit milestones and add the origin story</span></p></div>
+    <div class="tile why" data-t style="--d:.36s"><h3>Design and build, in one firm</h3><p>Most agencies can design but cannot build with models; most ML shops cannot make results legible to a funder, a ranger or a TV audience. {{brand}} does both, which shortens delivery and raises the ceiling on contract size.</p><p class="foot"><span class="tbd">TBD: revenue split by capability</span></p></div>
+  </div>
+</section>
+
+<!-- 6 · CLIENTS -->
+<section class="slide s-cl" aria-label="Clients">
+  <div class="head"><h2 class="big"><span class="ln"><b>the clients</b></span></h2>
+    <div class="aside"><i class="vr"></i><p data-a>Concentration is falling. {{brand}} billed {{clients26}} clients in 2026, up from {{clients25}}, and the largest one’s share of billings fell from {{top1_25}} to {{top1_26}}.</p></div></div>
+  <div class="body">
+    <div class="tile s dark" data-t><ol class="kpis">
+      <li><strong>{{repeat}} of {{named}}</strong><span>named clients bought more than one project. They are {{repeatShare}} of revenue since 2023.</span></li>
+      <li><strong>{{three}}</strong><span>clients with three or more projects: {{threeShare}} of revenue.</span></li>
+      <li><strong>{{medGrowth}}</strong><span>median growth of a listed client over its first project.</span></li>
+      <li><strong>{{ret24}}</strong><span>of 2024 clients came back within two years.</span></li></ol></div>
+    <div class="tile c" data-t style="--d:.1s"><h3>Share of billings from the largest clients</h3><div class="key"><span><i class="ok"></i>Top 1</span><span><i style="background:#242424"></i>Top 5</span><span><i style="background:#bdbdbd"></i>Top 10</span></div><div class="box" id="c-conc"></div><p class="foot">Work already sold for 2027 is more concentrated (CDP at {{cdp27}}) and will spread out as new business closes.</p></div>
+    <div class="tile l" data-t style="--d:.2s"><h3>Land and expand: lifetime value, 2023–27</h3><div class="key"><span><i class="ok"></i>First project</span><span><i style="background:#bdbdbd"></i>Everything after</span></div><div class="box rows" id="c-land"></div></div>
+  </div>
+</section>
+
+<!-- 7 · ACCOUNTS -->
+<section class="slide s-ac" aria-label="Accounts and work">
+  <div class="head"><h2 class="big"><span class="ln"><b>who {{brandL}} serves</b></span></h2>
+    <div class="aside"><i class="vr"></i><p data-a>{{clientsSince}} client organizations and {{projectsSince}} projects since 2023, with {{active}} active projects in 2026.</p></div></div>
+  <div class="body">
+    <div class="tile a" data-t><h3>Anchor accounts: multi-year, multi-engagement</h3><dl class="list" id="c-anchor"></dl></div>
+    <div class="tile r" data-t style="--d:.1s"><h3>Clients by sector</h3><dl class="list sm" id="c-roster"></dl><p class="foot"><span class="tbd">{{rosterTbd}}</span></p></div>
+    <div class="tile w dark" data-t style="--d:.2s"><h3>Recognition</h3><ol class="aw" id="c-awards"></ol></div>
+    <div class="tile k" data-t style="--d:.3s"><h3>Case studies</h3><p>Five planned, each with the client’s problem, what {{brand}} built, the measurable outcome and how the relationship grew. Suggested: WWF (Blue Corridors), Jane Goodall Institute, Carbon Mapper, Ocean Central, and CDP or ONE.org.</p><p class="foot"><span class="tbd">TBD: Dan to confirm the five and supply outcomes, images and quotes</span></p></div>
+  </div>
+</section>
+
+<!-- 8 · PORTFOLIO (client attributes; filled from data.js clientProfiles) -->
+<section class="slide s-pf" aria-label="Trusted clients">
+  <div class="head"><h2 class="big"><span class="ln"><b>trusted clients</b></span></h2>
+    <div class="aside"><i class="vr"></i><p data-a>{{brand}}’s clients are large, long-lived organizations with brands people trust, and they span conservation, climate data, finance, media, humanitarian work and business.</p></div></div>
+  <div class="body">
+    <div class="tile k dark" data-t><ol class="kpis">
+      <li><strong>{{pfRev}}</strong><span>combined annual revenue of {{pfRevN}} nonprofit and media clients, before Deloitte ({{pfDeloitte}}) and the multilateral banks.</span></li>
+      <li><strong>{{pfAge}} years</strong><span>median age of {{pfAgeN}} clients. {{pfCentury}} were founded more than a century ago.</span></li>
+      <li><strong>{{pfStars}} of {{pfRated}}</strong><span>rated clients hold Charity Navigator’s top four-star rating; median score {{pfScore}}/100.</span></li>
+      <li><strong>{{pfGlobal}}</strong><span>clients operate in 50 or more countries.</span></li></ol></div>
+    <div class="tile s" data-t style="--d:.1s"><h3>Scale: annual revenue or commitments</h3><div class="key"><span><i style="background:#242424"></i>Annual revenue</span><span><i class="ok"></i>Multilateral commitments or budget</span></div><div class="box" id="c-scale"></div></div>
+    <div class="tile t" data-t style="--d:.2s"><h3>Longevity: year founded</h3><div class="box" id="c-found"></div></div>
+    <div class="tile d" data-t style="--d:.3s"><h3>Brand and reach</h3><ol class="sig" id="c-sig"></ol></div>
+    <p class="srcs">{{pfSources}}</p>
+  </div>
+</section>
+
+<!-- 8b · RECOGNITION (awards from data.js; Ode's own kept apart from the team's earlier work) -->
+<section class="slide s-aw" aria-label="Awards">
+  <div class="head"><h2 class="big"><span class="ln"><b>recognition</b></span></h2>
+    <div class="aside"><i class="vr"></i><p data-a>{{brand}}’s own work has won {{awWebby}} Webby Awards, {{awPV}} Webby People’s Voice awards, {{awAnthem}} Anthem Awards and an ADCE Bronze since 2024.</p></div></div>
+  <div class="body">
+    <div class="tile o" data-t><h3>Won by {{brand}}</h3><dl class="awk" id="c-awk"></dl><table class="t" id="c-awode"></table></div>
+  </div>
+</section>
+
+<!-- 9 · 2027 SECURED -->
+<section class="slide s-27" aria-label="2027 is underway">
+  <div class="head"><h2 class="big"><span class="ln"><b>2027 is underway</b></span></h2>
+    <div class="aside"><i class="vr"></i><p data-a>Work already sold schedules about {{sold27}} of 2027 billings, and {{newBiz}} more is in discussion and very likely to close in the first quarter.</p></div></div>
+  <div class="body">
+    <div class="tile b" data-t><h3>2027 billings already scheduled, sold-in work only</h3><div class="box" id="c-sched"></div></div>
+    <div class="tile k" data-t style="--d:.1s"><h3>Bank plus receivables: pathways for 2027</h3><div class="key" id="k-bank"></div><div class="box" id="c-bank"></div><p class="foot" id="t-bank"></p></div>
+    <div class="tile t" data-t style="--d:.2s"><h3>Largest 2027 sold-in clients</h3><div class="box rows" id="c-top27"></div><p class="foot"><span class="tbd">TBD: confirm Compendium and Clay are signed (C10)</span></p></div>
+    <div class="tile n dark" data-t style="--d:.3s"><h3>New business in discussion</h3><strong class="mid">{{newBiz}}</strong><dl class="list sm" id="c-newbiz"></dl></div>
+  </div>
+</section>
+
+<!-- 10 · BUDGET -->
+<section class="slide s-bud" aria-label="2027 budget">
+  <div class="head"><h2 class="big"><span class="ln"><b>the 2027 budget</b></span></h2>
+    <div class="aside col"><div class="seg" id="tiers" role="group" aria-label="Budget tier" data-a><i class="ind"></i></div><p data-a style="--d:.6s" id="o-tier"></p></div></div>
+  <div class="body">
+    <div class="tile kpi dark" data-t><dl id="o-kpi"></dl></div>
+    <div class="tile bk" data-t style="--d:.1s"><h3>Bookings build</h3><div class="stack" id="c-stack"></div><div class="rows" id="c-build"></div></div>
+    <div class="tile wf" data-t style="--d:.2s"><h3>Revenue to EBITDA</h3><div class="rows" id="c-wf"></div><p class="foot">{{assumptions}}</p></div>
+    <div class="tile inv" data-t style="--d:.3s"><h3>Growth investments</h3><table class="t" id="c-inv"></table></div>
+  </div>
+</section>
+
+<!-- 11 · PLAN -->
+<section class="slide s-plan" aria-label="Growth plan to 2031">
+  <div class="head"><h2 class="big"><span class="ln"><b>the plan to 2031</b></span></h2>
+    <div class="aside"><i class="vr"></i><p data-a id="o-plan"></p></div></div>
+  <div class="body">
+    <div class="tile inputs" data-t><h3>Growth path</h3>
+      <div class="ctl"><label for="p-base">2026 bookings</label><span class="num"><i>$</i><input type="number" id="p-base" data-p="base" min="1" max="20" step="0.1"><i>M</i></span><input type="range" data-p="base" min="1" max="20" step="0.1" aria-label="Base-year bookings"></div>
+      <div class="ctl"><label for="p-year">Target year</label><span class="num"><input type="number" id="p-year" data-p="year" min="2028" max="2035" step="1"></span><input type="range" data-p="year" min="2028" max="2035" step="1" aria-label="Target year"></div>
+      <div class="ctl"><label for="p-ebitda">Target EBITDA</label><span class="num"><i>$</i><input type="number" id="p-ebitda" data-p="ebitda" min="1" max="20" step="0.1"><i>M</i></span><input type="range" data-p="ebitda" min="1" max="20" step="0.1" aria-label="Target EBITDA"></div>
+      <div class="ctl"><label for="p-margin">Target margin</label><span class="num"><input type="number" id="p-margin" data-p="margin" min="10" max="40" step="1"><i>%</i></span><input type="range" data-p="margin" min="10" max="40" step="1" aria-label="Target margin"></div>
+      <button class="btn" id="p-reset" type="button"><i></i>Reset</button>
+      <dl class="res"><div><dt>Revenue needed</dt><dd id="o-prev"></dd></div><div><dt>Growth a year</dt><dd id="o-pg"></dd></div></dl>
+    </div>
+    <div class="tile ch" data-t style="--d:.12s"><h3>Bookings on the path, and the 2027 tiers</h3><div class="key"><span><i style="background:#c4c4c4"></i>Bookings</span><span><i class="ok"></i>EBITDA at target margin</span><span><i class="tick"></i>2027 budget tiers</span></div><div class="box" id="c-path"></div><p class="foot">Stretch puts {{brand}} about a year ahead of the path and Target slightly ahead. Baseline falls behind: it is the downside case, not the plan. Only Stretch reaches a {{tgtMargin}} margin in 2027.</p></div>
+    <div class="tile lv dark" data-t style="--d:.24s"><h3>Five levers</h3><ol class="pts">
+      <li><b>Expand existing accounts</b>Formal account management, so repeat clients buy across all capabilities.</li>
+      <li><b>Productize Compendium</b>Licensed software or managed service, starting with an AWS Marketplace listing budgeted at {{compBookings}} of 2027 bookings.</li>
+      <li><b>Hyperscaler and foundation channels</b>Build on the AWS agreement; add Google Cloud and Microsoft Azure in 2027; turn Milken and philanthropic relationships into programs.</li>
+      <li><b>A sales engine</b>A fractional strategic growth officer starts in 2027 with a goal of {{officerGoal}} in sourced bookings.</li>
+      <li><b>Tuck-in acquisitions</b>Geospatial, data engineering or regional design studios. <span class="tbd">TBD: confirm acquisitions are part of the plan</span></li></ol></div>
+  </div>
+</section>
+
+<!-- 12 · DEAL -->
+<section class="slide s-deal" aria-label="Deal calculator">
+  <div class="head"><h2 class="big"><span class="ln"><b>the deal</b></span></h2>
+    <div class="aside"><i class="vr"></i><p data-a>The founders sell a majority stake and take liquidity at close. They keep 49% and stay on to lead the plan, with no set date for a later sale.</p></div></div>
+  <div class="body">
+    <div class="tile inputs" data-t><h3>Terms</h3>
+      <div class="ctl"><label for="d-stake">Stake sold</label><span class="num"><input type="number" id="d-stake" data-d="stake" min="51" max="100" step="1"><i>%</i></span><input type="range" data-d="stake" min="51" max="100" step="1" aria-label="Stake sold"></div>
+      <div class="ctl"><label for="d-cash">Cash at close</label><span class="num"><i>$</i><input type="number" id="d-cash" data-d="cash" min="5" max="60" step="0.1"><i>M</i></span><input type="range" data-d="cash" min="5" max="60" step="0.1" aria-label="Cash at close"></div>
+      <div class="ctl seg-ctl"><label>Entry EBITDA</label><div class="seg sm" id="d-base" role="group" aria-label="Entry EBITDA"><i class="ind"></i></div></div>
+      <h3>Illustration only</h3>
+      <div class="ctl"><label for="d-year">Valuation year</label><span class="num"><input type="number" id="d-year" data-d="year" min="2029" max="2032" step="1"></span><input type="range" data-d="year" min="2029" max="2032" step="1" aria-label="Valuation year"></div>
+      <div class="ctl"><label for="d-ebitda">EBITDA that year</label><span class="num"><i>$</i><input type="number" id="d-ebitda" data-d="ebitda" min="1" max="20" step="0.05"><i>M</i></span><input type="range" data-d="ebitda" min="1" max="20" step="0.05" aria-label="EBITDA that year"></div>
+      <div class="ctl"><label for="d-mult">EBITDA multiple <span class="tbd">TBD</span></label><span class="num"><input type="number" id="d-mult" data-d="mult" min="6" max="14" step="0.5"><i>x</i></span><input type="range" data-d="mult" min="6" max="14" step="0.5" aria-label="EBITDA multiple"></div>
+      <p class="foot">Values the 49% the founders keep in a given year. EBITDA starts on the growth path; the multiple is a placeholder. Not a commitment to sell.</p>
+      <button class="btn" id="d-reset" type="button"><i></i>Reset</button>
+    </div>
+    <div class="tile dark out-f" data-t style="--d:.12s">
+      <h3>The founders receive at close</h3>
+      <strong class="xl" id="o-fcash"></strong>
+      <p class="fexp">For {{stake}} of {{brand}}, valuing the whole company at <span id="o-fval"></span>. The founders keep {{roll}}.</p>
+      <div class="illus"><h4>Illustrative: what the {{roll}} they keep could be worth</h4><strong id="o-froll"></strong><p id="o-fexp"></p></div>
+      <div class="want"><h4>What the founders want from a partner</h4><p>Operating support in sales and finance, and a clear, pre-agreed path to growth rather than a cost-cutting thesis. Growth is funded from cash already in the bank, which committed 2027 projects alone will increase.</p></div>
+    </div>
+    <div class="tile out-b" data-t style="--d:.24s">
+      <h3>The investor</h3>
+      <dl class="res three"><div><dt>Equity value, 100%</dt><dd id="o-eq"></dd></div><div><dt>Entry multiple</dt><dd id="o-entry"></dd></div><div><dt>51% stake, illustrative</dt><dd id="o-inv"></dd></div><div><dt>Money back</dt><dd id="o-moic"></dd></div></dl>
+      <h4>Implied entry multiples at this price</h4>
+      <table class="t" id="c-mult"></table>
+      <div class="tbds"><span class="tbd">{{useCapital}}</span><span class="tbd">{{founderComp}}</span><span class="tbd">{{leverage}}</span></div>
+      <p class="assume">Ignores debt, fees, taxes, dilution from new capital and management incentive pools. Equity value is cash at close divided by the stake sold, before any cash-free, debt-free adjustment.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · TEAM -->
+<section class="slide s-team" aria-label="Team and ownership">
+  <div class="head"><h2 class="big"><span class="ln"><b>the team</b></span></h2>
+    <div class="aside"><i class="vr"></i><p data-a>Owned 50/50 by the two cofounders. Around them is a senior team, not a pyramid, whose members have led work for some of the best-known institutions and brands in science, policy and media.</p></div></div>
+  <div class="body">
+    <div id="c-founders" class="fd"></div>
+    <div class="tile pp" data-t style="--d:.1s"><h3>The team</h3><div class="ppn"><strong id="t-hc"></strong><span id="t-hcs"></span></div>
+      <div class="ppl" id="c-ppl"></div><ul class="wk" id="c-wk"></ul></div>
+    <div class="tile ex" data-t style="--d:.15s"><h3>Expertise</h3><ul class="chips" id="c-ex"></ul></div>
+    <div class="tile pd" data-t style="--d:.2s">
+      <div class="pdr"><h3>Alumni of</h3><ul class="logos" id="c-al"></ul></div>
+      <div class="pdr"><h3>Led technical and/or art direction for projects with</h3><ul class="logos" id="c-dir"></ul></div></div>
+    <div class="tile rt" data-t style="--d:.25s"><h3>Productivity and retention</h3><div class="rts">
+      <div><strong id="t-rpp"></strong><span id="t-rppl"></span></div>
+      <div><strong id="t-dep"></strong><span id="t-depl"></span></div></div></div>
+  </div>
+</section>
+
+<!-- 14 · RISKS -->
+<section class="slide s-risk" aria-label="Key considerations">
+  <div class="head"><h2 class="big"><span class="ln"><b>considerations</b></span></h2>
+    <div class="aside"><i class="vr"></i><p data-a>What a buyer will ask about, and how each is addressed.</p></div></div>
+  <div class="body">
+    <div class="tile tb" data-t><table class="t" id="c-risk"></table></div>
+    <div class="tile dark open" data-t style="--d:.15s"><h3>Settle before sharing</h3><ol class="pts sm">
+      <li><b>Headcount (C1)</b>22 per Dan; the October dossier said 9 full-time plus 15+ contractors. Confirm the split.</li>
+      <li><b>2027 contracted (C2)</b>Confirm the $3.865M closed contracts and $3.6M deferred revenue do not overlap.</li>
+      <li><b>Titles (C3)</b>Dan’s and Stephen’s titles differ between the CIM and the dossier.</li>
+      <li><b>Budget sheet (C4, C9)</b>Replace the $1M opening-cash placeholder and the $3.6M AWS deferral ($3.932M in the tracker).</li>
+      <li><b>2027 billings (C8)</b>The sheet total and its monthly cells differ by $56,986.</li>
+      <li><b>Signed work (C10)</b>Compendium and Clay: signed?</li></ol></div>
+  </div>
+</section>
+</main>
+<script src="js/brand.js"></script><script src="js/data.js"></script><script src="js/clients.js"></script><script src="js/app.js"></script>
+</body>
+</html>
