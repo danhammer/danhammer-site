@@ -50,15 +50,11 @@
     .dock { flex: none; position: relative; }
     .pad { padding: 0 16px; }
 
-    /* Banner: the name above a dot portrait */
+    /* Banner: a dot portrait */
     .banner { margin: 0 0 1.25em; font-weight: 400; font-size: inherit; color: var(--accent); }
-    .banner pre { margin: 0; font: inherit; line-height: 1.15; font-size: min(1em, calc((100vw - 32px) / 46 / 0.61)); }
-    .banner .name { color: #fff; }
-    .banner pre { overflow: hidden; }
-    /* The banner is as wide as the name, and the portrait fills that width (width: 0 keeps it from widening
-       the column). It never grows so tall that the prompt below leaves the top half of the window. */
-    .banner { display: grid; grid-template-columns: max-content; }
-    .banner .portrait { cursor: pointer; display: block; width: 0; min-width: 100%; margin-top: .75em; user-select: none; -webkit-tap-highlight-color: transparent; }
+    /* The portrait is 17 characters wide, the width the name above it used to set. It never grows so tall that
+       the prompt below leaves the top half of the window. */
+    .banner .portrait { cursor: pointer; display: block; width: 17ch; user-select: none; -webkit-tap-highlight-color: transparent; }
     .banner .portrait > * { display: block; width: 100%; height: auto; max-height: calc(50dvh - 100px); }
     /* On click, the hat's dots fade from orange to the cap's own colors; nothing else is redrawn */
     .banner .portrait path { transition: stroke .8s ease, opacity .8s ease; }
@@ -66,6 +62,25 @@
     .banner .portrait.colored .patch { stroke: #fff; }
     .banner .portrait.colored .letters, .banner .portrait .fill { stroke: #e03c31; }
     .banner .portrait.colored .fill { opacity: 1; }
+
+    /* Session header beside the portrait, like the metadata Claude Code prints when it starts. It sits level with
+       the bottom of the portrait and drops below it when the window is too narrow for both. */
+    .hero { display: flex; flex-wrap: wrap; align-items: flex-end; margin: 0 0 1.25em; }
+    .hero .banner { margin: 0; }
+    /* The basis is the widest line that never wraps, so the header stays beside the portrait until even that won't
+       fit; past that point the fellows line wraps first. */
+    .session { margin: 0; padding: 0 16px; flex: 1 1 calc(40ch + 32px); min-width: 0; }
+    .session .site { color: #fff; margin: 0 0 .6em; font: inherit; }
+    .session .site::before { content: "✻ "; color: var(--accent); }
+    .session .site .muted { color: var(--dim); margin-left: 1ch; }
+    .session dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, max-content); column-gap: 2ch; }
+    .session dd > span.item { display: inline-block; }
+    .session .status-line { margin-top: .6em; }
+    .session .status-line::before { content: "● "; color: #4eba65; }
+    .session dt { color: var(--dim); }
+    .session dd { margin: 0; }
+    .session dd .muted { color: var(--dim); }
+    @media (max-width: 480px) { .hero .session { margin-top: 1.25em; } }
 
     /* Transcript */
     .entry { margin: 0 0 1.25em; }
@@ -150,7 +165,19 @@
 <body>
   <div class="term" id="term">
     <div class="scroll" id="scroll">
-    <h1 class="banner pad" aria-label="Dan Hammer, Ph.D."><pre id="banner" aria-hidden="true"><span class="name">Dan Hammer, Ph.D.</span></pre><span class="portrait" id="portrait"><img src="img/dan_dots.svg" alt="" width="190" height="290"></span></h1>
+    <div class="hero">
+    <div class="banner pad"><span class="portrait" id="portrait"><img src="img/dan_dots.svg" alt="" width="190" height="290"></span></div>
+    <div class="session">
+      <h1 class="site">Dan Hammer, Ph.D.<span class="muted" aria-hidden="true">danham.me/r</span><span class="muted" aria-hidden="true">v2026.12</span></h1>
+      <dl>
+        <dt>based</dt><dd>Berkeley, CA</dd>
+        <dt>now</dt><dd>Co-founder &amp; President <span class="muted">·</span> <a href="https://lgnd.io/">LGND</a></dd>
+        <dt></dt><dd>Co-founder <span class="muted">·</span> <a href="https://ode.partners">Ode</a>, <a href="https://madewithclay.org/">Clay</a></dd>
+        <dt>fellow</dt><dd><span class="item"><a href="https://explorers.nationalgeographic.org/directory/dan-hammer">National Geographic</a>,</span> <span class="item"><a href="https://www.renaissancephilanthropy.org/">Renaissance Philanthropy</a></span></dd>
+      </dl>
+      <div class="status-line">building for people and planet</div>
+    </div>
+    </div>
 
     <div id="log" class="pad" aria-live="polite"></div>
     </div>
