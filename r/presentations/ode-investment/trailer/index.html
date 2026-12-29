@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confidential</title>
+<!-- Keep search engines, archives and AI crawlers out. robots.txt at the site root disallows this folder too. -->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<link rel="preload" href="assets/RaptorText700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/RaptorText.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/deck.css">
+<style>
+  /* Password page. The deck itself is encrypted in deck.enc and only decrypted in the browser with the password. */
+  .gate { position: fixed; inset: 0; display: grid; place-items: center; background: var(--bg); padding: 16px; }
+  .gate form { width: min(420px, 100%); display: grid; gap: 14px; }
+  .gate h1 { font-size: 40px; font-weight: 700; letter-spacing: -.03em; line-height: 1; }
+  .gate p { font-size: 18px; color: var(--soft); line-height: 1.35; }
+  .gate .row { display: flex; gap: 10px; margin-top: 8px; }
+  .gate input { flex: 1; min-width: 0; height: 52px; border: 0; border-radius: 26px; padding: 0 22px; background: var(--tile); font: 400 19px RaptorText, sans-serif; color: var(--ink); }
+  .gate button { height: 52px; border: 0; border-radius: 26px; padding: 0 26px; background: var(--ink); color: var(--bg); font: 600 18px RaptorText, sans-serif; cursor: pointer; }
+  .gate button:disabled { opacity: .5; cursor: wait; }
+  .gate .err { min-height: 1.4em; font-size: 16px; color: #c0392b; }
+</style>
+</head>
+<body>
+<div class="gate">
+  <form id="gate" autocomplete="off">
+    <h1>Confidential</h1>
+    <p>These materials are shared privately. Enter the password to view them.</p>
+    <div class="row"><input id="pw" type="password" aria-label="Password" placeholder="Password" autofocus required><button id="go" type="submit">View</button></div>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+</div>
+<script>
+(() => {
+  const KEY = 'ode-trailer-pass', form = document.getElementById('gate'), pw = document.getElementById('pw'), go = document.getElementById('go'), err = document.getElementById('err');
+  const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  let pack;
+  async function open(pass) {
+    pack = pack || await (await fetch('deck.enc', { cache: 'no-store' })).json();
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(pack.salt), iterations: pack.iterations, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(pack.iv) }, key, b64(pack.ct));   // throws on a wrong password
+    const deck = JSON.parse(new TextDecoder().decode(plain));
+    try { sessionStorage.setItem(KEY, pass); } catch (e) { /* private mode: ask again next time */ }
+    document.title = deck.title;
+    document.body.innerHTML = deck.body;
+    for (const code of deck.scripts) { const s = document.createElement('script'); s.textContent = code; document.body.appendChild(s); }
+  }
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault(); go.disabled = true; err.textContent = '';
+    try { await open(pw.value); } catch (x) { err.textContent = 'That password is not right.'; go.disabled = false; pw.select(); }
+  });
+  let saved = null; try { saved = sessionStorage.getItem(KEY); } catch (e) {}
+  if (saved) open(saved).catch(() => { try { sessionStorage.removeItem(KEY); } catch (e) {} });
+})();
+</script>
+</body>
+</html>
