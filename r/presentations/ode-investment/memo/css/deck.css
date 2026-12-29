@@ -317,12 +317,15 @@ input[type=range]::-moz-range-thumb { width: 10px; height: 10px; border-radius: 
 .s-cs .pb p { font-size: 20px; line-height: 1.32; }
 .s-cs .bu .pts { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 22px; }
 .s-cs .bu .pts li { font-size: 17px; }
+.s-cs .bu .pts:has(li:nth-child(4)) { grid-template-columns: 1fr 1fr; gap: 12px 26px; } /* four items: two by two */
 .s-cs .cl .list { margin-top: 14px; }
 .s-cs .cl .list dt { color: #b5b5b5; font-weight: 400; }
 .s-cs blockquote { margin-top: auto; border-top: 1px solid #5a5a5a; padding-top: 18px; }
 .s-cs blockquote p { font-size: 24px; line-height: 1.25; letter-spacing: -.02em; }
 .s-cs blockquote cite { display: block; margin-top: 12px; font-style: normal; font-size: 16px; color: #b5b5b5; }
 .s-cs blockquote cite span { color: #8a8a8a; }
+.s-cs blockquote .q + .q { margin-top: 20px; }
+.s-cs blockquote cite .tbd { font-size: 13px; padding: 1px 7px; }
 .kp { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: auto; }
 .kp div { border-top: 1px solid #c4c4c4; padding-top: 12px; }
 .kp strong { display: block; font-size: 64px; font-weight: 700; letter-spacing: -.04em; line-height: 1; color: var(--blue); }
