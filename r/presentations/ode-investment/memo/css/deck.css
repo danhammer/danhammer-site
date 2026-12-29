@@ -151,7 +151,7 @@ input[type=range]::-moz-range-thumb { width: 10px; height: 10px; border-radius: 
 .slide.in .pic img { transform: none; }
 .lead { position: absolute; left: 1250px; right: 50px; bottom: 40px; top: 130px; display: flex; gap: 30px; }
 .lead > div { display: flex; flex-direction: column; justify-content: space-between; }
-.say { font-size: 54px; font-weight: 700; line-height: 1.12; letter-spacing: -.03em; }
+.say { font-size: 43px; font-weight: 700; line-height: 1.12; letter-spacing: -.03em; text-wrap: pretty; }
 .note { font-size: 22px; line-height: 1.3; }
 
 /* 2 · Summary */
@@ -335,12 +335,12 @@ input[type=range]::-moz-range-thumb { width: 10px; height: 10px; border-radius: 
 .s-aws2 .kpis strong { font-size: 60px; }
 .s-aws2 .c .rows { --lab: 250px; --val: 80px; margin-top: 12px; }
 .s-aws2 .c .hrow { font-size: 16px; } .s-aws2 .c .hrow small { font-size: 13px; }
-.tl { list-style: none; display: grid; gap: 14px; margin-top: 16px; }
-.tl li { display: block; border-left: 2px solid var(--blue); padding-left: 14px; }
-.tl span { display: block; font-size: 14px; font-weight: 600; color: var(--blue); text-transform: uppercase; letter-spacing: .04em; }
-.tl b { display: block; font-size: 19px; font-weight: 600; margin-top: 2px; }
-.tl p { font-size: 16px !important; line-height: 1.3; margin-top: 3px; }
-.tl .tbd { margin-top: 6px; font-size: 13px; padding: 2px 8px; display: inline-block; text-transform: none; letter-spacing: 0; color: var(--blue); }
+.atl { list-style: none; display: grid; gap: 14px; margin-top: 16px; }
+.atl li { display: block; border-left: 2px solid var(--blue); padding-left: 14px; }
+.atl span { display: block; font-size: 14px; font-weight: 600; color: var(--blue); text-transform: uppercase; letter-spacing: .04em; }
+.atl b { display: block; font-size: 19px; font-weight: 600; margin-top: 2px; }
+.atl p { font-size: 16px !important; line-height: 1.3; margin-top: 3px; }
+.atl .tbd { margin-top: 6px; font-size: 13px; padding: 2px 8px; display: inline-block; text-transform: none; letter-spacing: 0; color: var(--blue); }
 
 /* 14 · Risks */
 .s-risk .body { grid-template-columns: 1fr 520px; }
