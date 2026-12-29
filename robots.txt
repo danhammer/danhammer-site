@@ -1,0 +1,20 @@
+# Confidential presentations: keep search engines, archives and AI crawlers out.
+# (The pages also carry noindex meta tags, and their content is encrypted behind a password.)
+User-agent: *
+Disallow: /r/presentations/ode-investment/
+
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: OAI-SearchBot
+User-agent: ClaudeBot
+User-agent: Claude-Web
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: CCBot
+User-agent: PerplexityBot
+User-agent: Bytespider
+User-agent: Amazonbot
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: ia_archiver
+Disallow: /r/presentations/ode-investment/
