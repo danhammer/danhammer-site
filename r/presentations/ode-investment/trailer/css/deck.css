@@ -380,7 +380,12 @@ input[type=range]::-moz-range-thumb { width: 10px; height: 10px; border-radius: 
 .s-pl .a { grid-area: a; } .s-pl .b { grid-area: b; } .s-pl .c { grid-area: c; }
 .lob { display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px; margin-top: 14px; align-items: start; }
 .lob strong { display: block; font-size: 64px; font-weight: 700; letter-spacing: -.04em; line-height: 1; color: var(--blue); }
-.lob span { display: block; font-size: 18px; line-height: 1.3; margin-top: 10px; }
+.lob em { display: block; font-style: normal; font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); margin-bottom: 8px; }
+.lob .shr { height: 14px; background: #d8d8d8; border-radius: 7px; overflow: hidden; margin-top: 14px; }
+.lob .shr i { display: block; height: 100%; background: var(--blue); }
+.lob small { display: flex; justify-content: space-between; font-size: 14px; margin-top: 6px; }
+.lob small b:first-child { color: var(--blue); }
+.lob span { display: block; font-size: 17px; line-height: 1.3; margin-top: 10px; }
 .lob .chips { grid-template-columns: 1fr 1fr; margin-top: 0; row-gap: 8px; }
 .s-pl .c .sub { max-width: 920px; }
 
