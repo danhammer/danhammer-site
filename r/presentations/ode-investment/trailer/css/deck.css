@@ -421,7 +421,14 @@ input[type=range]::-moz-range-thumb { width: 10px; height: 10px; border-radius: 
 .s-bp .n .sum { border-top: 1px solid #b9b9b9; padding-top: 8px; font-weight: 700; }
 
 /* 7 · Team */
-.s-tm .body { grid-template-columns: 1fr 560px; }
+.s-tm .body { grid-template-columns: 1fr 560px; grid-template-rows: 1fr 118px; }
+.s-tm .alm { grid-column: 1 / -1; display: grid; grid-template-columns: 190px 1fr; align-items: center; gap: 24px; padding: 18px 28px; }
+.s-tm .alm h3 { margin: 0; font-size: 22px; line-height: 1.15; }
+.alm ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+.alm li { display: flex; align-items: center; font-size: 13px; }
+.alm img { display: block; width: auto; }
+.alm li.k img { filter: grayscale(1) brightness(0); opacity: .8; }
+.alm li.g img { filter: grayscale(1) contrast(1.2); opacity: .88; }
 .org { flex: 1; display: grid; grid-template-rows: 1fr 1fr 1fr 1.1fr; gap: 12px; margin-top: 16px; position: relative; }
 .lvl { display: grid; grid-template-columns: 170px 1fr; gap: 18px; align-items: stretch; }
 .lvl .lab { font-size: 16px; font-weight: 600; color: var(--soft); text-transform: uppercase; letter-spacing: .04em; align-self: center; }
@@ -444,6 +451,12 @@ input[type=range]::-moz-range-thumb { width: 10px; height: 10px; border-radius: 
 /* 8 · Corporate */
 .s-co2 .body { grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 222px; grid-template-areas: "e c h" "a a a"; }
 .s-co2 .awt { grid-area: a; padding: 22px 28px; }
+.s-co2 .tile.e { display: flex; flex-direction: column; }
+.s-co2 .tm { margin-top: auto; border-left: 3px solid var(--blue); padding: 2px 0 2px 16px; }
+.s-co2 .tm em { display: inline-block; font-style: normal; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: #c8102e; border-radius: 4px; padding: 3px 8px; margin-bottom: 8px; }
+.s-co2 .tm { border-left-color: #c8102e !important; }
+.s-co2 .tm b { display: block; font-size: 17px; font-weight: 700; }
+.s-co2 .tm p { font-size: 15px !important; line-height: 1.35; color: var(--soft); margin-top: 4px; }
 .awg { display: grid; grid-template-columns: 1.55fr 1fr; gap: 40px; height: 100%; } .awg > div + div { border-left: 1px solid #c4c4c4; padding-left: 36px; }
 .awn { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; margin-top: 14px; }
 .awn li { position: relative; border-top: 2px solid var(--blue); padding-top: 8px; padding-right: 84px; }
